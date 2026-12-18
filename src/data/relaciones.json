@@ -1,0 +1,295 @@
+[
+  {
+    "de": "hormigas",
+    "a": "yarumo",
+    "canal": "madera",
+    "punto": "tronco",
+    "texto": "La marcha de miles de hormigas hace vibrar el tallo hueco."
+  },
+  {
+    "de": "yarumo",
+    "a": "hormigas",
+    "canal": "madera",
+    "punto": "tronco",
+    "texto": "Las hormigas sienten por las patas cada temblor del árbol y salen a defenderlo."
+  },
+  {
+    "de": "suelo",
+    "a": "yarumo",
+    "canal": "suelo",
+    "punto": "raiz",
+    "texto": "Lo que se arrastra, come y abre aire bajo tierra rodea las raíces."
+  },
+  {
+    "de": "yarumo",
+    "a": "suelo",
+    "canal": "suelo",
+    "punto": "copa",
+    "texto": "Las hojas que caen todo el año alimentan la vida del suelo."
+  },
+  {
+    "de": "agua",
+    "a": "yarumo",
+    "canal": "agua",
+    "punto": "raiz",
+    "texto": "El agua de abajo, el humedal que persiste, sostiene las raíces."
+  },
+  {
+    "de": "lluvia",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "copa",
+    "texto": "La lluvia golpea las hojas grandes y baja por las ramas hasta el suelo."
+  },
+  {
+    "de": "lluvia",
+    "a": "rana",
+    "canal": "agua",
+    "texto": "La lluvia despierta el canto de la rana."
+  },
+  {
+    "de": "viento",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "copa",
+    "texto": "El viento mueve la copa y hace rozar las hojas grandes."
+  },
+  {
+    "de": "viento",
+    "a": "yarumo",
+    "canal": "madera",
+    "punto": "tronco",
+    "texto": "Las ráfagas empujan las ramas y hacen vibrar suavemente el tronco hueco."
+  },
+  {
+    "de": "bichofue",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "copa",
+    "texto": "El canto del bichofué posado en la copa llega a sus hojas."
+  },
+  {
+    "de": "yarumo",
+    "a": "siriri",
+    "canal": "aire",
+    "punto": "copa",
+    "texto": "La copa le ofrece percha y frutos al sirirí, que dispersa sus semillas."
+  },
+  {
+    "de": "yarumo",
+    "a": "murcielagos",
+    "canal": "aire",
+    "ultrasonido": true,
+    "punto": "copa",
+    "texto": "Los murciélagos se orientan con el eco de su voz en las hojas del yarumo."
+  },
+  {
+    "de": "murcielagos",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "copa",
+    "texto": "El murciélago frutero come las infrutescencias y dispersa los frutos."
+  },
+  {
+    "de": "insectos",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "copa",
+    "texto": "Las abejas zumban entre las flores y recogen su polen."
+  },
+  {
+    "de": "suelo",
+    "a": "rana",
+    "canal": "suelo",
+    "texto": "La rana escucha por las patas las vibraciones del suelo."
+  },
+  {
+    "de": "ardilla",
+    "a": "yarumo",
+    "canal": "madera",
+    "punto": "tronco",
+    "texto": "Los pasos de la ardilla por el tronco hacen vibrar la madera."
+  },
+  {
+    "de": "iguana",
+    "a": "yarumo",
+    "canal": "madera",
+    "punto": "tronco",
+    "texto": "El peso de la iguana sobre las ramas llega al tronco."
+  },
+  {
+    "de": "zarigueyas",
+    "a": "yarumo",
+    "canal": "madera",
+    "punto": "tronco",
+    "texto": "Al subir por el tronco en busca de frutos, las zarigüeyas hacen vibrar la madera."
+  },
+  {
+    "de": "yarumo",
+    "a": "zarigueyas",
+    "canal": "aire",
+    "punto": "copa",
+    "texto": "Sus frutos alimentan a las zarigüeyas, que dispersan las semillas."
+  },
+  {
+    "de": "urania",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "copa",
+    "texto": "Dos veces al año las polillas Urania cruzan el valle y pasan junto a la copa."
+  },
+  {
+    "de": "agua",
+    "a": "aves_agua",
+    "canal": "agua",
+    "texto": "La cercanía del agua sostiene el paso del martín pescador."
+  },
+  {
+    "de": "aves_agua",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "raiz",
+    "texto": "Su matraca llega desde la orilla hasta la base del árbol."
+  },
+  {
+    "de": "charca",
+    "a": "yarumo",
+    "canal": "agua",
+    "punto": "raiz",
+    "pasado": true,
+    "texto": "Coros de ranas de charca sonarían junto a sus raíces."
+  },
+  {
+    "de": "agua",
+    "a": "charca",
+    "canal": "agua",
+    "pasado": true,
+    "texto": "El agua estaría a la vista y las ranas tendrían dónde quedarse."
+  },
+  {
+    "de": "coro_insectos",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "copa",
+    "texto": "El coro envuelve al árbol durante la noche."
+  },
+  {
+    "de": "pellar",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "raiz",
+    "pasado": true,
+    "texto": "Sus gritos de alarma cruzarían el suelo abierto hasta el árbol."
+  },
+  {
+    "de": "pato_silbon",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "copa",
+    "pasado": true,
+    "texto": "Los silbidos del grupo pasarían sobre las hojas."
+  },
+  {
+    "de": "atrapamoscas",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "raiz",
+    "pasado": true,
+    "texto": "Sus notas agudas llegarían desde la quebrada."
+  },
+  {
+    "de": "suelda",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "copa",
+    "pasado": true,
+    "texto": "Sus llamadas sonarían desde las ramas cercanas."
+  },
+  {
+    "de": "semillero",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "raiz",
+    "pasado": true,
+    "texto": "Su trino saldría de los pastos que rodean el tronco."
+  },
+  {
+    "de": "andarrios",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "raiz",
+    "pasado": true,
+    "texto": "Su llamada en serie recorrería la orilla hasta las raíces."
+  },
+  {
+    "de": "garrapatero",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "copa",
+    "pasado": true,
+    "texto": "Las voces del grupo se posarían en la copa."
+  },
+  {
+    "de": "rana_paisa",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "raiz",
+    "pasado": true,
+    "texto": "Su canto nocturno rodearía la base del árbol."
+  },
+  {
+    "de": "hyloscirtus",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "raiz",
+    "pasado": true,
+    "texto": "Su canto llegaría desde el agua que corre hasta las raíces."
+  },
+  {
+    "de": "savagei",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "copa",
+    "pasado": true,
+    "texto": "Su canto bajaría de las hojas en la noche."
+  },
+  {
+    "de": "antioquiense",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "copa",
+    "pasado": true,
+    "texto": "Su voz sonaría entre las hojas altas."
+  },
+  {
+    "de": "polla_azul",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "raiz",
+    "pasado": true,
+    "texto": "Sus voces saldrían de los juncos de la orilla."
+  },
+  {
+    "de": "gavilan",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "copa",
+    "pasado": true,
+    "texto": "Su grito pasaría sobre la copa."
+  },
+  {
+    "de": "rana_nodriza",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "raiz",
+    "pasado": true,
+    "texto": "Su canto marcaría el comienzo y el final del día junto a las raíces."
+  },
+  {
+    "de": "escarabajos",
+    "a": "yarumo",
+    "canal": "suelo",
+    "punto": "raiz",
+    "texto": "Pendiente de texto"
+  }
+]
