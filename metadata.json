@@ -1,0 +1,6 @@
+{
+  "name": "Espécimen expandido del yarumo",
+  "description": "Experiencia interactiva 3D y sonora del yarumo (Cecropia peltata) y su red de escuchas multiespecie — Yarumo polifónico.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
