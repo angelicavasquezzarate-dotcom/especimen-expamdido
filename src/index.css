@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0f1d17;
+    color: #edf3ec;
+    font-family: var(--font-sans);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle dark botanical scrollbars for drawer and editorial modal */
+.yarumo-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.yarumo-scroll::-webkit-scrollbar-track {
+  background: rgba(10, 20, 16, 0.35);
+}
+
+.yarumo-scroll::-webkit-scrollbar-thumb {
+  background: rgba(154, 184, 162, 0.28);
+  border-radius: 3px;
+}
+
+.yarumo-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(154, 184, 162, 0.45);
+}
+
+/* Ultra-thin discreet volume bar for contemplation (eye) view mixer */
+.eye-mixer-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  border-radius: 9999px;
+  background: rgba(226, 240, 232, 0.22);
+  outline: none;
+  cursor: pointer;
+}
+
+.eye-mixer-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: currentColor;
+  border: 1px solid rgba(7, 18, 13, 0.75);
+  cursor: pointer;
+}
+
+.eye-mixer-range::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: currentColor;
+  border: 1px solid rgba(7, 18, 13, 0.75);
+  cursor: pointer;
+}
+
+.eye-mixer-range::-moz-range-track {
+  height: 2px;
+  border-radius: 9999px;
+  background: rgba(226, 240, 232, 0.22);
+}
+
