@@ -78,6 +78,25 @@ La página no usa cookies, analítica, registro de usuarios ni almacenamiento de
 
 ## Notas para el desarrollador
 
+### Buscadores y enlaces compartidos
+
+- `index.html` tiene título, descripción y etiquetas Open Graph y Twitter para que el enlace se
+  vea con imagen y texto al compartirlo (WhatsApp, redes, correo). La imagen es
+  `public/compartir.jpg` (1200 × 630).
+- Hoy esas etiquetas apuntan a la dirección de GitHub Pages. Al publicar en el dominio del Parque
+  hay que cambiar esa dirección en `canonical`, `og:url`, `og:image` y `twitter:image`: las redes
+  solo leen la imagen con una dirección completa.
+
+### Métricas
+
+- La página no trae estadísticas de visitas. Si el Parque las quiere, se recomienda usar los
+  registros de su propio servidor o un servicio respetuoso de la privacidad, sin cookies y sin
+  identificar a las personas (por ejemplo Plausible o GoatCounter). Google Analytics guarda más
+  datos y normalmente exige un aviso de cookies. En cualquier caso hay que actualizar lo que este
+  README dice sobre los datos del visitante y, si aplica, avisarlo en la página.
+- Para conocer la experiencia de escucha ya existen el formulario «Mi experiencia» (pestaña en la
+  ventana del árbol) y la bitácora de los mediadores, que es aparte y no se enlaza en la página.
+
 ### Seguridad
 
 - Es un sitio estático: no tiene servidor propio, formularios, inicio de sesión, cookies,
