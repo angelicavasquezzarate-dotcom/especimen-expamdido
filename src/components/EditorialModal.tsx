@@ -19,6 +19,7 @@ const CREDITOS: [string, string[]][] = [
     ['Angélica Vásquez Zárate'],
   ],
   ['Composición sonora y masterización archivo sonoro', ['Carolina Ortiz Cerón']],
+  ['Voz y canto', ['Esmeralda Ramírez']],
   ['Asesores científicos', ['Mario Quijano', 'Mauricio Rivera']],
   [
     'Participantes de los laboratorios de escucha relacional',
@@ -38,10 +39,7 @@ const CREDITOS: [string, string[]][] = [
     'Limpieza archivo sonoro biofonías',
     ['Alexander Valdivieso Torres', 'Daniel Esteban Silva Casas'],
   ],
-  [
-    'Agradecimientos',
-    ['Carolina Chacón', 'Claudia Medina', 'Esmeralda Ramírez', 'Jardín Botánico de Medellín'],
-  ],
+  ['Agradecimientos', ['Carolina Chacón', 'Claudia Medina', 'Jardín Botánico de Medellín']],
 ];
 
 interface EditorialModalProps {
