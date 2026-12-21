@@ -145,3 +145,15 @@ aside[aria-label="Mezclador de sonidos"]{bottom:76px!important}}
   .yc-mix:not(.ab) .yc-mix-cue{display:none}
   .yc-mix.ab .yc-mix-cue{background:#0c1712f2!important}
 }
+
+/* Accesibilidad: foco visible en toda la página */
+:focus-visible{outline:2px solid #9be4b7;outline-offset:2px}
+input[type=range]:focus-visible{outline:2px solid #9be4b7;outline-offset:4px}
+/* Lista de seres para teclado y lector de pantalla: oculta hasta que recibe el foco */
+.yc-lista-seres{position:fixed;left:16px;bottom:96px;z-index:45;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.yc-lista-seres:focus-within{width:260px;height:auto;max-height:60dvh;overflow-y:auto;clip:auto;clip-path:none;white-space:normal;background:#0c1712f5;border:1px solid #9be4b7;border-radius:12px;padding:10px 12px;color:#edf5ef;font-family:"DM Sans",system-ui,sans-serif}
+.yc-lista-seres h2{font-size:13px;margin:0 0 6px;color:#9be4b7;font-weight:600}
+.yc-lista-seres ul{list-style:none;margin:0;padding:0}
+.yc-lista-seres button{background:none;border:0;color:#edf5ef;font:inherit;font-size:13.5px;padding:3px 4px;text-align:left;width:100%;cursor:pointer;border-radius:6px}
+.yc-lista-seres button[aria-pressed=true]{color:#9be4b7;font-weight:600}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}

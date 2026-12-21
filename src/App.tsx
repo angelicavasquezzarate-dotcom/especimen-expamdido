@@ -42,6 +42,7 @@ import {
   type TextoInvitacion,
   type VistaId,
 } from './data/yarumoData';
+import { useFocoDialogo } from './hooks/useFocoDialogo';
 import { YarumoScene, type ProjectedLabel, type ProjectedLabelPosition } from './scene/YarumoScene';
 
 const INITIAL_CANALES: Record<CanalId, boolean> = {
@@ -119,7 +120,14 @@ export default function App() {
   const visitadas = useRef<Record<string, boolean>>({});
 
   // Reduced motion: false by default, toggled ONLY by the user in the UI (never reads system prefers-reduced-motion)
-  const [reducedMotion, setReducedMotion] = useState<boolean>(false);
+  // Respeta el ajuste «reducir movimiento» del sistema; el visitante puede cambiarlo después.
+  const [reducedMotion, setReducedMotion] = useState<boolean>(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+  const totemRef = useRef<HTMLDivElement>(null);
+  useFocoDialogo(totemRef, totemClosingOpen);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const sceneRef = useRef<YarumoScene | null>(null);
@@ -666,52 +674,83 @@ export default function App() {
       {/* Projected 2D Node Labels (visible whenever «Con textos» is active, including Pantalla completa) */}
       {webglAvailable && showTexts && conHerramientas && (
         <div className="pointer-events-none fixed inset-0 z-10 overflow-hidden">
-          {labels.map((lbl) => {
-            const dimmed = !lbl.active || !lbl.enTiempo || !lbl.inGroup;
-            return (
-              <button
-                key={lbl.id}
-                ref={(el) => {
-                  if (el) labelElsRef.current.set(lbl.id, el);
-                  else labelElsRef.current.delete(lbl.id);
-                }}
-                type="button"
-                onClick={() => handleSelectSer(lbl.id, true)}
-                style={{
-                  left: 0,
-                  top: 0,
-                  display: lbl.visible ? '' : 'none',
-                  transform: `translate3d(${lbl.x}px, ${lbl.y}px, 0) translate(-50%, -125%)`,
-                  borderColor: lbl.selected ? lbl.color : 'rgba(218,236,225,0.18)',
-                }}
-                className={`pointer-events-auto absolute whitespace-nowrap rounded-full bg-[#0b1611]/88 border px-2.5 py-0.5 text-[11px] will-change-transform transition-opacity cursor-pointer ${
-                  lbl.selected
-                    ? 'text-white font-semibold z-20 shadow-md'
-                    : lbl.linked
-                      ? 'text-[#e5f2ea] opacity-95 hover:text-white'
-                      : dimmed
-                        ? 'text-[#8ea597] opacity-55 hover:opacity-95'
-                        : 'text-[#d2e3d9] opacity-85 hover:opacity-100'
-                }`}
-              >
-                {SER_MAP[lbl.id] && (
-                  <span
-                    style={{
-                      display: 'inline-flex',
-                      verticalAlign: 'middle',
-                      marginRight: 5,
-                      transform: 'scale(.8)',
-                      marginLeft: -3,
-                    }}
-                  >
-                    <Glifo tipo={SER_MAP[lbl.id].tipoSer} />
-                  </span>
-                )}
-                <span>{lbl.nombre}</span>
-              </button>
-            );
-          })}
+          {labels
+            // En Componer solo llevan nombre las voces que están sonando (el fondo y las que
+            // la persona suma); al quitar una voz, su nombre desaparece.
+            .filter(
+              (lbl) => !contemplation || esFondoComponer(lbl.id) || eyeActiveIds.includes(lbl.id),
+            )
+            .map((lbl) => {
+              const dimmed = !lbl.active || !lbl.enTiempo || !lbl.inGroup;
+              return (
+                <button
+                  key={lbl.id}
+                  ref={(el) => {
+                    if (el) labelElsRef.current.set(lbl.id, el);
+                    else labelElsRef.current.delete(lbl.id);
+                  }}
+                  type="button"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  onClick={() => handleSelectSer(lbl.id, true)}
+                  style={{
+                    left: 0,
+                    top: 0,
+                    display: lbl.visible ? '' : 'none',
+                    transform: `translate3d(${lbl.x}px, ${lbl.y}px, 0) translate(-50%, -125%)`,
+                    borderColor: lbl.selected ? lbl.color : 'rgba(218,236,225,0.18)',
+                  }}
+                  className={`pointer-events-auto absolute whitespace-nowrap rounded-full bg-[#0b1611]/88 border px-2.5 py-0.5 text-[11px] will-change-transform transition-opacity cursor-pointer ${
+                    lbl.selected
+                      ? 'text-white font-semibold z-20 shadow-md'
+                      : lbl.linked
+                        ? 'text-[#e5f2ea] opacity-95 hover:text-white'
+                        : dimmed
+                          ? 'text-[#a3b8ab] opacity-75 hover:opacity-95'
+                          : 'text-[#d2e3d9] opacity-85 hover:opacity-100'
+                  }`}
+                >
+                  {SER_MAP[lbl.id] && (
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        verticalAlign: 'middle',
+                        marginRight: 5,
+                        transform: 'scale(.8)',
+                        marginLeft: -3,
+                      }}
+                    >
+                      <Glifo tipo={SER_MAP[lbl.id].tipoSer} />
+                    </span>
+                  )}
+                  <span>{lbl.nombre}</span>
+                </button>
+              );
+            })}
         </div>
+      )}
+
+      {/* Lista de los seres para teclado y lector de pantalla: la escena 3D es una imagen que
+          esos programas no pueden recorrer. Queda oculta hasta que recibe el foco. */}
+      {webglAvailable && seccion !== 'inicio' && labels.length > 0 && (
+        <nav className="yc-lista-seres" aria-label="Seres del yarumo">
+          <h2>Seres del yarumo</h2>
+          <ul>
+            {[...labels]
+              .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
+              .map((lbl) => (
+                <li key={lbl.id}>
+                  <button
+                    type="button"
+                    aria-pressed={lbl.selected}
+                    onClick={() => handleSelectSer(lbl.id, true)}
+                  >
+                    {lbl.nombre}
+                  </button>
+                </li>
+              ))}
+          </ul>
+        </nav>
       )}
 
       {seccion === 'inicio' && (
@@ -937,6 +976,8 @@ export default function App() {
       {/* Totem Closing Modal («Busca el yarumo») */}
       {totemClosingOpen && (
         <div
+          ref={totemRef}
+          tabIndex={-1}
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#060e0a]/82 p-4"
           role="dialog"
           aria-modal="true"

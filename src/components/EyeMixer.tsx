@@ -87,7 +87,7 @@ export function EyeMixer({
                           onClick={() => onDeactivateBeing(ser.id)}
                           title={`Desactivar ${ser.nombre}`}
                           aria-label={`Desactivar ${ser.nombre}`}
-                          className="shrink-0 text-[#c7dcd0]/45 hover:text-white transition-colors cursor-pointer"
+                          className="shrink-0 text-[#c7dcd0]/80 hover:text-white transition-colors cursor-pointer"
                         >
                           <X className="h-2.5 w-2.5" />
                         </button>
@@ -113,7 +113,7 @@ export function EyeMixer({
                         style={{ color: info.c }}
                         className="eye-mixer-range w-[74px] shrink-0"
                       />
-                      <span className="w-8 shrink-0 text-right font-mono text-[9.5px] text-[#c7dcd0]/65 tabular-nums">
+                      <span className="w-8 shrink-0 text-right font-mono text-[9.5px] text-[#c7dcd0]/85 tabular-nums">
                         {formatLevelLabel(val)}
                       </span>
                     </li>

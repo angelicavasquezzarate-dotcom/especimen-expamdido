@@ -145,19 +145,22 @@ Lo que tiene hoy:
 
 - Documento en español (`lang="es"`).
 - Botones con nombre accesible (`aria-label`) en la navegación, el mezclador y los controles.
-- Las ventanas del árbol y de la ficha se anuncian como diálogos (`role="dialog"`,
-  `aria-modal`); Escape cierra la ventana o el panel abierto.
+- Foco visible en toda la página (borde verde claro al navegar con Tab).
+- Las ventanas del árbol y de cierre se anuncian como diálogos (`role="dialog"`, `aria-modal`):
+  al abrirse el foco entra en ellas, Tab no sale mientras están abiertas y, al cerrarlas, el foco
+  vuelve al botón que las abrió (`src/hooks/useFocoDialogo.ts`). Escape cierra la ventana.
+- Lista de los seres para teclado y lector de pantalla (`nav.yc-lista-seres` en `App.tsx`): la
+  escena 3D es un `canvas` que esos programas no recorren, así que la lista ofrece los mismos seres
+  en orden alfabético. Está oculta y aparece al recibir el foco con Tab. Cada botón abre la ficha
+  y hace sonar al ser. Los nombres que flotan sobre la escena quedan solo para el mouse y el tacto.
+- Si el sistema tiene activado «reducir movimiento» (`prefers-reduced-motion`), la escena se
+  mueve muy despacio desde el inicio. El visitante puede cambiarlo en «Menos movimiento».
+- Contraste revisado: los textos pequeños sobre el fondo oscuro superan 4,5:1.
 - Texto alternativo en la fotografía del yarumo y en cada espectrograma.
 - Cada ser tiene ficha en texto (qué es, dónde vive, cuándo suena y con quién se relaciona), de
   modo que la información no depende solo del sonido ni de la escena 3D.
 
-Lo que falta revisar o completar:
+Lo que falta:
 
-- La escena 3D es un `canvas`: un lector de pantalla no recorre los seres dentro de ella. La
-  alternativa es la lista de nombres en pantalla («Nombres»); conviene comprobar que se pueda
-  recorrer con teclado y lector de pantalla.
-- Orden del foco y foco visible en todas las secciones; que el foco quede dentro de los diálogos
-  mientras están abiertos y vuelva al botón que los abrió.
-- Contraste de los textos pequeños sobre el fondo oscuro.
-- Respetar `prefers-reduced-motion` (hoy la escena siempre está animada).
-- Revisión con un lector de pantalla real (VoiceOver o TalkBack) y con WCAG 2.2 nivel AA.
+- Prueba con lectores de pantalla reales (VoiceOver en iPhone y Mac, TalkBack en Android), en lo
+  posible con personas que los usen a diario, y revisión formal con WCAG 2.2 nivel AA.

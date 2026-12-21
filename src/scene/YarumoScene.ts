@@ -2580,7 +2580,7 @@ export class YarumoScene {
   }
 
   private animateFrame(dt: number): void {
-    const motionFactor = this.state.reducedMotion ? 0.5 : 1.0;
+    const motionFactor = this.state.reducedMotion ? 0.2 : 1.0;
     this.elapsed += dt;
     const t = this.elapsed;
     const energy = this.callbacks.getAudioEnergy();

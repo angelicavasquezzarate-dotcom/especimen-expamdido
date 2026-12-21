@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import { useFocoDialogo } from '../hooks/useFocoDialogo';
 import { ArrowRight, X } from 'lucide-react';
 import { TEXTOS, type TextoInvitacion } from '../data/yarumoData';
 import { BotanicalPlate } from './BotanicalPlateFallback';
@@ -6,6 +8,7 @@ import type { Seccion } from './Navegacion';
 export type EditorialTab = 'arbol' | 'escuchar' | 'experiencia' | 'creditos';
 
 /** Formulario «Compartir mi experiencia» (respuestas privadas en el Drive del proyecto). */
+
 const FORMULARIO =
   'https://docs.google.com/forms/d/e/1FAIpQLSfnk3Hd4UJqXo66mH0biA11Rq2fm-4eT01Qg5NUzAnVPWj8Vw/viewform';
 
@@ -35,7 +38,10 @@ const CREDITOS: [string, string[]][] = [
     'Limpieza archivo sonoro biofonías',
     ['Alexander Valdivieso Torres', 'Daniel Esteban Silva Casas'],
   ],
-  ['Agradecimientos', ['Carolina Chacón', 'Claudia Medina', 'Jardín Botánico de Medellín']],
+  [
+    'Agradecimientos',
+    ['Carolina Chacón', 'Claudia Medina', 'Esmeralda Ramírez', 'Jardín Botánico de Medellín'],
+  ],
 ];
 
 interface EditorialModalProps {
@@ -57,11 +63,15 @@ export function EditorialModal({
   onIr,
   onExploreInvitation,
 }: EditorialModalProps) {
+  const cajaRef = useRef<HTMLDivElement>(null);
+  useFocoDialogo(cajaRef, open);
   if (!open) return null;
 
   return (
     <div
       className="yc-modal fixed inset-0 z-40 flex items-center justify-center bg-[#060e0a]/80 p-3 sm:p-6"
+      ref={cajaRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label="Contenido editorial del Espécimen expandido del yarumo"
@@ -85,7 +95,7 @@ export function EditorialModal({
             >
               Su historia
             </button>
-            <span className="text-[#5e7567]">·</span>
+            <span className="text-[#7d9688]">·</span>
             <button
               type="button"
               onClick={() => onChangeTab('escuchar')}
@@ -97,7 +107,7 @@ export function EditorialModal({
             >
               Invitaciones
             </button>
-            <span className="text-[#5e7567]">·</span>
+            <span className="text-[#7d9688]">·</span>
             <button
               type="button"
               onClick={() => onChangeTab('experiencia')}
@@ -109,7 +119,7 @@ export function EditorialModal({
             >
               Mi experiencia
             </button>
-            <span className="text-[#5e7567]">·</span>
+            <span className="text-[#7d9688]">·</span>
             <button
               type="button"
               onClick={() => onChangeTab('creditos')}
@@ -348,7 +358,13 @@ export function EditorialModal({
                   <p className="text-sm leading-relaxed text-[#d7e6dd]">
                     En el celular, los controles de volumen y «Tu espécimen» están en pestañas
                     desplegables. Tócalas para abrirlas y vuelve a tocarlas para regresar a la vista
-                    del árbol.
+                    del árbol. En el computador también puedes ocultar «Tu espécimen» con un clic en
+                    su título para ver solo el árbol.
+                  </p>
+                  <p className="text-sm leading-relaxed text-[#d7e6dd]">
+                    Si navegas con el teclado o con un lector de pantalla, presiona la tecla Tab
+                    para abrir la lista «Seres del yarumo», ordenada alfabéticamente. Con Enter
+                    sumas o retiras cada voz, igual que al tocar los círculos.
                   </p>
                   <div className="pt-1">
                     <button
