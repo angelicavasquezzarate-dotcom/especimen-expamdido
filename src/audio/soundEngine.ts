@@ -5,7 +5,7 @@ import {
   type TemporadaId,
   type VistaId,
 } from '../data/yarumoData';
-import { AUDIOS, urlAudio } from '../data/audios';
+import { AUDIOS, FONDO_COMPONER, urlAudio, type Pista } from '../data/audios';
 
 export interface SoundContextState {
   selectedId: string;
@@ -39,8 +39,9 @@ const AIR_CHANNEL_BEING_IDS = new Set([
 export type AmbientLayerId = 'wind' | 'rain' | 'water';
 
 export const PERMANENT_GEOPHONY_IDS = ['agua', 'viento', 'lluvia'] as const;
-export const MAX_SIMULTANEOUS_SOUNDS = 15;
-export const MAX_EYE_BEINGS = MAX_SIMULTANEOUS_SOUNDS - 3; // 3 capas permanentes de geofonía + 12 seres
+export const MAX_SIMULTANEOUS_SOUNDS = 20;
+/** Voces que caben a la vez en Componer. */
+export const MAX_EYE_BEINGS = MAX_SIMULTANEOUS_SOUNDS;
 
 /** Nivel inicial bajito (apenas perceptible) al activar un ser en vista del ojo (0..100) */
 export const DEFAULT_BEING_LEVEL = 18;
@@ -79,6 +80,8 @@ interface BeingAudioChannel {
   isWoodChannel: boolean;
   /** Destino actual del canal cuando reproduce una grabación masterizada. */
   destinoDirecto?: AudioNode;
+  /** Ubicación 3D de la grabación: más fuerte cerca, más suave lejos, a la izquierda o a la derecha. */
+  espacio?: { panner: PannerNode; ganancia: GainNode };
 }
 
 /** Grabación cargada en memoria (o en camino). */
@@ -92,6 +95,8 @@ interface GrabacionSonando {
   fuente: AudioBufferSourceNode | null;
   archivoId: string;
   fin: number;
+  /** Ganancia propia de la voz, para entrar y salir con un fundido corto (sin chasquidos). */
+  ganancia?: GainNode;
 }
 
 interface TrunkWindVibrationBed {
@@ -100,6 +105,14 @@ interface TrunkWindVibrationBed {
   userGain: GainNode;
   panner: PannerNode;
 }
+
+/**
+ * Sonido espacial de las grabaciones. Con la cámara en su lugar inicial (a unos 14 m)
+ * cada voz suena casi a su volumen original (nunca por encima); al alejarse baja.
+ */
+const ESPACIO_REF = 12;
+const ESPACIO_CAIDA = 0.8;
+const ESPACIO_COMPENSACION = 1;
 
 /** Pausas naturales entre cantos o eventos [mínMs, máxMs] para el bucle en vista del ojo */
 const NATURAL_PAUSE_MS: Record<string, [number, number]> = {
@@ -132,7 +145,7 @@ const NATURAL_PAUSE_MS: Record<string, [number, number]> = {
  * - Dos modos de escucha:
  *   1) Vista normal: suena la voz del ser tocado; al tocar otro, el anterior se detiene.
  *   2) Vista del ojo (modo contemplación): hasta 15 sonidos simultáneos (3 capas continuas
- *      de geofonía + hasta 12 seres en bucle con pausas naturales) y mezcla de 0 a +6 dB.
+ *      de geofonía + hasta 20 seres en bucle con pausas naturales) y mezcla de 0 a +6 dB.
  * - Reutiliza un canal persistente (voiceBus + userGain + PannerNode) por cada ser y un único
  *   buffer de ruido compartido para sostener fluidez en tabletas y celulares con 15 sonidos.
  */
@@ -186,7 +199,8 @@ export class YarumoSoundEngine {
   private sonando = new Map<string, GrabacionSonando>();
   /** Bus que lleva las grabaciones masterizadas directo a la salida, sin compresor ni efectos. */
   private busDirecto: GainNode | null = null;
-  private alternar = false;
+  /** Próxima pista de cada ser con varias grabaciones. */
+  private siguientePista: Record<string, number> = {};
   private turnos: Record<string, number> = {};
 
   private state: SoundContextState = {
@@ -231,11 +245,17 @@ export class YarumoSoundEngine {
       if (!this.enabled) {
         this.setEnabled(true);
       }
-      this.applyLayerUserGains();
+      window.setTimeout(() => {
+        if (this.eyeMode) this.applyLayerUserGains();
+      }, 450);
       this.updateAmbientBalance();
     } else {
       this.clearAllEyeBeings();
-      this.restoreNormalGains();
+      // Se espera a que las voces de Componer terminen de apagarse antes de devolver los
+      // volúmenes: si suben mientras se apagan, se oye un golpe al cambiar de sección.
+      window.setTimeout(() => {
+        if (!this.eyeMode) this.restoreNormalGains();
+      }, 450);
       this.updateAmbientBalance();
       if (this.enabled) {
         this.startScheduler();
@@ -248,16 +268,11 @@ export class YarumoSoundEngine {
    * Devuelve true si se activó, false si se alcanzó el límite de 15 sonidos.
    */
   public activateEyeBeing(serId: string, initialLevel = DEFAULT_BEING_LEVEL): boolean {
-    if (serId === 'agua' || serId === 'viento' || serId === 'lluvia') {
-      // Geofonía permanente: ya suena de forma continua sin detenerse
-      if (!this.enabled) this.setEnabled(true);
-      this.boostEnergy(0.55);
-      return true;
-    }
+    if (!AUDIOS[serId]) return false;
     if (this.eyeActiveBeings.has(serId)) {
       return true;
     }
-    if (this.eyeActiveBeings.size >= MAX_EYE_BEINGS) {
+    if (this.eyeActiveBeings.size >= MAX_EYE_BEINGS + Object.keys(FONDO_COMPONER).length) {
       return false;
     }
     if (!this.enabled) {
@@ -556,7 +571,8 @@ export class YarumoSoundEngine {
     this.airWoodGain = airWoodGain;
 
     this.noiseBuffer = this.createNoiseBuffer(ctx, 4.0);
-    this.setupAmbientBeds(ctx, master);
+    // Sin capas sintetizadas: la obra solo suena con sus grabaciones.
+    void this.setupAmbientBeds;
 
     return ctx;
   }
@@ -587,7 +603,8 @@ export class YarumoSoundEngine {
   ): PannerNode {
     const panner = ctx.createPanner();
     // equalpower en móviles/tabletas evita sobrecalentar la CPU con 15 fuentes activas manteniendo espacialización 3D
-    panner.panningModel = this.isCompactAudio ? 'equalpower' : 'HRTF';
+    // «equalpower» reparte la voz entre izquierda y derecha sin filtrarla, y conserva su timbre.
+    panner.panningModel = 'equalpower';
     panner.distanceModel = 'inverse';
     panner.refDistance = 3.2;
     panner.maxDistance = 36;
@@ -666,7 +683,6 @@ export class YarumoSoundEngine {
       rain: makeBed('rain', 'highpass', 1800, 0.7, [-1.8, 8.2, -0.6], 0.22, 320),
       water: makeBed('water', 'lowpass', 240, 2.2, [0.0, -3.45, 0.85], 0.19, 65),
     };
-    this.iniciarAguaGrabada(ctx);
 
     // Vibración del viento resonando dentro del tronco hueco (canal madera: clara cerca del tronco / vista «Tronco hueco», tenue lejos)
     const trunkSrc = ctx.createBufferSource();
@@ -805,9 +821,10 @@ export class YarumoSoundEngine {
     // En vista del ojo, las 3 capas de geofonía suenan de forma continua y estable;
     // el volumen de cada una se controla íntegramente desde su barra (0 a +6 dB).
     if (this.eyeMode) {
-      ramp(this.beds.wind.gain, 0.22);
-      ramp(this.beds.rain.gain, 0.2);
-      ramp(this.beds.water.gain, 0.24);
+      // Solo suenan las grabaciones de la obra: las capas sintetizadas quedan en silencio.
+      ramp(this.beds.wind.gain, 0.0001);
+      ramp(this.beds.rain.gain, 0.0001);
+      ramp(this.beds.water.gain, 0.0001);
       // El tronco no tiene sonido propio (decisión del equipo artístico).
       if (this.trunkWindVib) {
         ramp(this.trunkWindVib.gain, 0.0001);
@@ -832,10 +849,8 @@ export class YarumoSoundEngine {
     if (selectedId === 'aves_agua' || selectedId === 'charca') {
       waterTarget = Math.max(waterTarget, 0.14);
     }
-    // Las grabaciones masterizadas suenan solas, sin ambiente de fondo.
-    if (AUDIOS[selectedId]?.masterizado) {
-      windTarget = rainTarget = waterTarget = 0.0001;
-    }
+    // Solo suenan las grabaciones de la obra: las capas sintetizadas quedan en silencio.
+    windTarget = rainTarget = waterTarget = 0.0001;
 
     ramp(this.beds.wind.gain, windTarget);
     ramp(this.beds.rain.gain, rainTarget);
@@ -957,7 +972,7 @@ export class YarumoSoundEngine {
     const now = ctx.currentTime + 0.01;
 
     channel.voiceBus.gain.cancelScheduledValues(now);
-    channel.voiceBus.gain.setValueAtTime(AUDIOS[serId]?.masterizado ? 1 : level, now);
+    channel.voiceBus.gain.setValueAtTime(AUDIOS[serId] ? 1 : level, now);
 
     // Grabación real del ser (src/data/audios.ts)
     if (AUDIOS[serId]) {
@@ -967,106 +982,142 @@ export class YarumoSoundEngine {
       return ms;
     }
 
-    // Si existe una grabación real de campo en seres.json, reproducirla por el canal reutilizable
-    if (ser && ser.archivoAudio && ser.archivoAudio.trim().length > 0) {
-      this.stopActiveRecording();
-      try {
-        const el = new Audio(ser.archivoAudio);
-        el.crossOrigin = 'anonymous';
-        const source = ctx.createMediaElementSource(el);
-        const gain = ctx.createGain();
-        gain.gain.value = 0.85;
-        source.connect(gain);
-        gain.connect(channel.voiceBus);
-        this.activeRecording = { serId, el, source, gain };
-        void el.play().catch(() => {});
-        this.boostEnergy(isDirect ? 0.92 : 0.62);
-        this.onVoicePlayed?.(serId, 2000);
-        return 2000;
-      } catch {
-        // fallback to synthesis below
-      }
-    }
-
-    const voiceId = ser?.tipoSonidoSintetizado || serId;
-    const durationMs = this.synthesizeVoice(ctx, channel.voiceBus, voiceId, now);
-
-    this.boostEnergy(isDirect ? 0.92 : 0.52);
-    this.onVoicePlayed?.(serId, durationMs);
-    return durationMs;
+    // Sin grabación no hay sonido: la obra solo usa las grabaciones de audios.ts.
+    void ser;
+    return 900;
   }
 
   // ─── Grabaciones reales ────────────────────────────────────────────────
 
-  private cargarBytes(id: string): Promise<ArrayBuffer> {
-    return fetch(urlAudio(AUDIOS[id])).then((r) => {
-      if (!r.ok) throw new Error(`No se encontró ${AUDIOS[id].archivo}`);
+  private cargarBytes(archivo: string): Promise<ArrayBuffer> {
+    return fetch(urlAudio(archivo)).then((r) => {
+      if (!r.ok) throw new Error(`No se encontró ${archivo}`);
       return r.arrayBuffer();
     });
   }
 
-  /** Carga y decodifica una grabación. Libera de memoria las masterizadas que ya no suenan. */
-  private cargarGrabacion(ctx: AudioContext, id: string): GrabacionCargada {
-    const hecha = this.grabaciones.get(id);
+  /** Carga y decodifica una pista. Libera de memoria las que ya no suenan (guarda unas cinco). */
+  private cargarGrabacion(ctx: AudioContext, archivo: string): GrabacionCargada {
+    const hecha = this.grabaciones.get(archivo);
     if (hecha) {
-      this.grabaciones.delete(id);
-      this.grabaciones.set(id, hecha);
+      this.grabaciones.delete(archivo);
+      this.grabaciones.set(archivo, hecha);
       return hecha;
     }
-    const nueva: GrabacionCargada = { buffer: null, promesa: Promise.resolve(null) };
-    nueva.promesa = this.cargarBytes(id)
+    const nueva: GrabacionCargada = {
+      buffer: null,
+      promesa: Promise.resolve(null),
+    };
+    nueva.promesa = this.cargarBytes(archivo)
       .then((bytes) => ctx.decodeAudioData(bytes))
       .then((b) => (nueva.buffer = b))
       .catch(() => {
-        this.grabaciones.delete(id);
+        this.grabaciones.delete(archivo);
         return null;
       });
-    this.grabaciones.set(id, nueva);
-    const masterizadas = [...this.grabaciones.keys()].filter(
-      (k) => AUDIOS[k].masterizado && k !== id,
-    );
-    for (const k of [...masterizadas]) {
-      if (masterizadas.length < 5) break;
+    this.grabaciones.set(archivo, nueva);
+    const guardadas = [...this.grabaciones.keys()].filter((k) => k !== archivo);
+    for (const k of [...guardadas]) {
+      if (guardadas.length < 5) break;
       const enUso = [...this.sonando.values()].some(
         (v) => v.archivoId === k && v.fin > ctx.currentTime,
       );
       if (!enUso) {
         this.grabaciones.delete(k);
-        masterizadas.splice(masterizadas.indexOf(k), 1);
+        guardadas.splice(guardadas.indexOf(k), 1);
       }
     }
     return nueva;
   }
 
-  /** Lleva el canal del ser a la salida sin efectos (Escuchar) o al bus general (Componer). */
+  /**
+   * Lleva el canal del ser a la salida sin efectos (Escuchar) o al bus general (Componer),
+   * pasando por un panoramizador 3D. Al mover la cámara, cada voz suena más fuerte cerca,
+   * más suave lejos y del lado donde está el ser.
+   */
   private enrutarDirecto(ctx: AudioContext, id: string): void {
     const ch = this.beingChannels.get(id);
     if (!ch || !this.analyser || !this.masterGain) return;
     if (!this.busDirecto) {
       this.busDirecto = ctx.createGain();
       this.busDirecto.gain.value = this.enabled ? 1 : 0;
-      this.busDirecto.connect(this.analyser);
+      // Limitador de picos: solo actúa cuando la suma de voces se acerca a 0 dB, para que
+      // no haya saturación; por debajo deja pasar las grabaciones tal como son.
+      const limitador = ctx.createDynamicsCompressor();
+      limitador.threshold.value = -3;
+      limitador.knee.value = 2;
+      limitador.ratio.value = 20;
+      limitador.attack.value = 0.003;
+      limitador.release.value = 0.25;
+      this.busDirecto.connect(limitador);
+      limitador.connect(this.analyser);
     }
-    const destino = this.eyeMode ? this.masterGain : this.busDirecto;
-    if (ch.destinoDirecto !== destino) {
+    if (!ch.espacio) {
+      const pos: [number, number, number] = SER_MAP[id]?.pos3d ?? [0, 1.2, 0];
+      const panner = ctx.createPanner();
+      // «equalpower» reparte la voz entre izquierda y derecha sin filtrarla, y conserva su timbre.
+      panner.panningModel = 'equalpower';
+      panner.distanceModel = 'inverse';
+      panner.refDistance = ESPACIO_REF;
+      panner.maxDistance = 60;
+      panner.rolloffFactor = ESPACIO_CAIDA;
+      panner.coneInnerAngle = 360;
+      panner.coneOuterAngle = 360;
+      this.setPannerPosition(panner, pos, ctx.currentTime);
+      const ganancia = ctx.createGain();
+      ganancia.gain.value = ESPACIO_COMPENSACION;
+      panner.connect(ganancia);
       ch.userGain.disconnect();
-      ch.userGain.connect(destino);
+      ch.userGain.connect(panner);
+      ch.espacio = { panner, ganancia };
+    }
+    // Escuchar y Componer usan la misma salida: así, al cambiar de sección, no hay cortes.
+    const destino = this.busDirecto;
+    if (ch.destinoDirecto !== destino) {
+      ch.espacio.ganancia.disconnect();
+      ch.espacio.ganancia.connect(destino);
       ch.destinoDirecto = destino;
     }
   }
 
   private detenerGrabacion(id: string): void {
     const v = this.sonando.get(id);
-    if (v && AUDIOS[id]?.masterizado) {
+    if (v && AUDIOS[id]) {
       this.sonando.delete(id);
-      window.setTimeout(() => {
-        try {
-          v.fuente?.stop();
-        } catch {
-          // ya detenida
-        }
-      }, 260);
+      this.apagarSuave(v);
     }
+  }
+
+  /** Baja la voz en unos 150 ms y luego la detiene: cortarla en seco produce un chasquido. */
+  private apagarSuave(v: GrabacionSonando): void {
+    const ctx = this.ctx;
+    if (!ctx || !v.fuente) return;
+    const ahora = ctx.currentTime;
+    if (v.ganancia) {
+      v.ganancia.gain.cancelScheduledValues(ahora);
+      v.ganancia.gain.setValueAtTime(v.ganancia.gain.value, ahora);
+      v.ganancia.gain.setTargetAtTime(0, ahora, 0.05);
+    }
+    try {
+      v.fuente.stop(ahora + 0.4);
+    } catch {
+      // ya detenida
+    }
+  }
+
+  /** Archivo que está sonando (o sonó por última vez) para un ser. */
+  pistaSonando(id: string): string | null {
+    return this.sonando.get(id)?.archivoId ?? null;
+  }
+
+  /** Pista que toca ahora a un ser (si tiene varias, se turnan en orden). */
+  private elegirPista(id: string): Pista {
+    const pistas = AUDIOS[id].pistas;
+    // En Componer el agua del fondo es siempre «Agua borboteo».
+    if (this.eyeMode && id === 'agua') return pistas[0];
+    const n = this.siguientePista[id] ?? 0;
+    this.siguientePista[id] = (n + 1) % pistas.length;
+    return pistas[n % pistas.length];
   }
 
   /** Reproduce la grabación de un ser y devuelve en cuántos ms conviene repetirla. */
@@ -1076,48 +1127,58 @@ export class YarumoSoundEngine {
     id: string,
     forzar: boolean,
   ): number {
-    const a = AUDIOS[id];
     const actual = this.sonando.get(id);
     const resta = actual ? actual.fin - ctx.currentTime : 0;
-    if (a.masterizado) this.enrutarDirecto(ctx, id);
-    if (actual && resta > 0 && !forzar && (!a.continuo || resta > 2.2)) {
-      return Math.max(450, resta * 1000 - (a.continuo ? 2200 : 0));
+    this.enrutarDirecto(ctx, id);
+    if (actual && resta > 0 && !forzar) {
+      return Math.max(450, resta * 1000);
     }
     if (actual && forzar) {
-      try {
-        actual.fuente?.stop();
-      } catch {
-        // ya detenida
-      }
+      this.apagarSuave(actual);
     }
-    let archivoId = id;
-    if (a.alterna) {
-      this.alternar = !this.alternar;
-      archivoId = this.alternar ? id : a.alterna;
-    }
-    const archivo = AUDIOS[archivoId];
+    const pista = this.elegirPista(id);
     const turno = (this.turnos[id] = (this.turnos[id] ?? 0) + 1);
     const sonar = (b: AudioBuffer) => {
       const fuente = ctx.createBufferSource();
       const g = ctx.createGain();
-      g.gain.value = a.masterizado ? 1 : a.continuo ? 0.9 : 0.62;
+      g.gain.setValueAtTime(0, ctx.currentTime);
+      g.gain.linearRampToValueAtTime(1, ctx.currentTime + 0.03);
       fuente.buffer = b;
       fuente.connect(g);
-      g.connect(bus);
+      const realce = AUDIOS[id]?.realceDb;
+      if (realce) {
+        // Realce suave para grabaciones muy bajas: un limitador evita que los picos saturen.
+        const limitador = ctx.createDynamicsCompressor();
+        limitador.threshold.value = -26;
+        limitador.knee.value = 6;
+        limitador.ratio.value = 12;
+        limitador.attack.value = 0.002;
+        limitador.release.value = 0.2;
+        const subida = ctx.createGain();
+        subida.gain.value = Math.pow(10, realce / 20);
+        g.connect(limitador);
+        limitador.connect(subida);
+        subida.connect(bus);
+      } else {
+        g.connect(bus);
+      }
       fuente.start();
-      this.sonando.set(id, { fuente, archivoId, fin: ctx.currentTime + b.duration });
+      this.sonando.set(id, {
+        fuente,
+        ganancia: g,
+        archivoId: pista.archivo,
+        fin: ctx.currentTime + b.duration,
+      });
     };
-    const g = this.cargarGrabacion(ctx, archivoId);
+    const g = this.cargarGrabacion(ctx, pista.archivo);
     if (g.buffer) {
       sonar(g.buffer);
     } else {
-      if (a.masterizado) {
-        this.sonando.set(id, {
-          fuente: null,
-          archivoId,
-          fin: ctx.currentTime + archivo.duracionMs / 1000,
-        });
-      }
+      this.sonando.set(id, {
+        fuente: null,
+        archivoId: pista.archivo,
+        fin: ctx.currentTime + pista.duracionMs / 1000,
+      });
       void g.promesa.then((b) => {
         const vigente = this.eyeMode
           ? this.eyeActiveBeings.has(id)
@@ -1125,29 +1186,7 @@ export class YarumoSoundEngine {
         if (b && this.turnos[id] === turno && vigente) sonar(b);
       });
     }
-    return a.continuo ? a.duracionMs - 2200 : archivo.duracionMs;
-  }
-
-  /** Reemplaza el ruido del agua subterránea por la grabación con hidrófono, en bucle. */
-  private iniciarAguaGrabada(ctx: AudioContext): void {
-    const agua = AUDIOS.agua;
-    const lecho = this.beds?.water;
-    if (!agua || !lecho) return;
-    void this.cargarGrabacion(ctx, 'agua').promesa.then((b) => {
-      if (!b) return;
-      const fuente = ctx.createBufferSource();
-      fuente.buffer = b;
-      fuente.loop = true;
-      fuente.loopStart = agua.bucleInicio ?? 0;
-      fuente.loopEnd = agua.bucleFin ?? b.duration;
-      try {
-        lecho.filter.disconnect();
-      } catch {
-        // sin conexión previa
-      }
-      fuente.connect(lecho.gain);
-      fuente.start(0, agua.bucleInicio ?? 0);
-    });
+    return pista.duracionMs;
   }
 
   /**
@@ -1606,6 +1645,8 @@ export class YarumoSoundEngine {
         ch.userGain.disconnect();
         ch.proximityGain.disconnect();
         ch.panner.disconnect();
+        ch.espacio?.panner.disconnect();
+        ch.espacio?.ganancia.disconnect();
       } catch {
         // ignore disconnect errors
       }

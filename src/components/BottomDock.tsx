@@ -190,40 +190,7 @@ export function BottomDock({
                 ),
               ],
             )}
-            {bloque(
-              'Por dónde viaja el sonido',
-              'Toca un camino para apagarlo o encenderlo.',
-              CANAL_ORDER.map((c) =>
-                chip(
-                  c,
-                  t.canales[c],
-                  () => onToggleCanal(c),
-                  [
-                    punto(t.canales[c] ? CANALES[c].c : '#55665d'),
-                    <span key="n">{CANALES[c].n}</span>,
-                  ],
-                  CANALES[c].t,
-                ),
-              ),
-            )}
           </div>
-          {bloque(
-            'Relación con el yarumo',
-            t.grupo === 'todos'
-              ? 'Quiénes viven en él, quiénes lo visitan y quiénes podrían volver.'
-              : GRUPOS[t.grupo].t + '.',
-            [
-              chip('todos', t.grupo === 'todos', () => onChangeGrupo('todos'), 'Todos'),
-              ...GRUPO_ORDER.map((g) =>
-                chip(
-                  g,
-                  t.grupo === g,
-                  () => onChangeGrupo(t.grupo === g ? 'todos' : g),
-                  GRUPOS[g].n,
-                ),
-              ),
-            ],
-          )}
           {bloque(
             'Ir directo a un ser',
             'Elige un nombre para abrir su ficha y escucharlo.',
@@ -309,7 +276,7 @@ export function BottomDock({
                   'p',
                   t.pasado,
                   onTogglePasado,
-                  'Otro pasado posible',
+                  'Voces del humedal',
                   'Las voces que sonarían si el humedal siguiera aquí',
                 )}
                 {chip(

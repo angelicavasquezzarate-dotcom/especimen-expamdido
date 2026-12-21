@@ -24,6 +24,7 @@ import {
   type Seccion,
 } from './components/Navegacion';
 import { TuEspecimen } from './components/TuEspecimen';
+import { FONDO_COMPONER, esFondoComponer, tieneAudio } from './data/audios';
 import {
   SER_MAP,
   VISTAS,
@@ -139,6 +140,23 @@ export default function App() {
     () => ({ modo, etapa, momento, temporada, grupo, krause, pasado, canales }),
     [modo, etapa, momento, temporada, grupo, krause, pasado, canales],
   );
+  /** En Componer se ven todos los seres, sin filtros de tiempo ni de tipo. */
+  const filtrosEscena: EstadoFiltro = useMemo(
+    () =>
+      contemplation
+        ? {
+            modo: 'vida',
+            etapa: 2,
+            momento,
+            temporada,
+            grupo: 'todos',
+            krause: 'todas',
+            pasado: true,
+            canales: { madera: true, aire: true, suelo: true, agua: true },
+          }
+        : filtros,
+    [contemplation, filtros, momento, temporada],
+  );
 
   const selectedSer: Ser = SER_MAP[selectedId] ?? SER_MAP.yarumo;
 
@@ -201,15 +219,6 @@ export default function App() {
     });
   }, []);
 
-  const handleFocusPermanentGeo = useCallback((serId: 'agua' | 'viento' | 'lluvia') => {
-    const ser = SER_MAP[serId];
-    if (!ser) return;
-    setSelectedId(serId);
-    soundRef.current?.activateEyeBeing(serId);
-    setSoundEnabled(true);
-    sceneRef.current?.triggerAcousticPulse(colorDeSer(ser), serId, 1400);
-  }, []);
-
   const handleSelectSer = useCallback(
     (id: string, triggerSound = true) => {
       // Vista del ojo (modo contemplación): activar/desactivar múltiples seres hasta el límite de 15
@@ -218,26 +227,34 @@ export default function App() {
         const ser = SER_MAP[id];
         if (!ser) return;
 
-        // Geofonía permanente: sigue sonando sin detenerse y recibe prioridad visual
-        if (id === 'agua' || id === 'viento' || id === 'lluvia') {
-          handleFocusPermanentGeo(id);
+        const currentActive = eyeActiveIdsRef.current;
+        if (esFondoComponer(id)) {
+          setSelectedId(id);
+          showToast(`${ser.nombre} suena siempre en Componer. Ajusta su volumen en el panel.`);
           return;
         }
-
-        const currentActive = eyeActiveIdsRef.current;
         if (currentActive.includes(id)) {
           handleDeactivateEyeBeing(id);
           return;
         }
 
-        if (currentActive.length >= MAX_EYE_BEINGS) {
-          showToast('Ya hay 12 voces sonando. Retira una para sumar otra.');
+        if (!tieneAudio(id)) {
+          showToast(
+            ser.sonido
+              ? `${ser.nombre} · ${ser.sonido}.`
+              : `${ser.nombre} no tiene grabación en esta obra.`,
+          );
+          return;
+        }
+
+        if (currentActive.filter((x) => !esFondoComponer(x)).length >= MAX_EYE_BEINGS) {
+          showToast('Ya hay 20 voces sonando. Retira una para sumar otra.');
           return;
         }
 
         const started = soundRef.current?.activateEyeBeing(id, DEFAULT_BEING_LEVEL) ?? true;
         if (!started) {
-          showToast('Ya hay 12 voces sonando. Retira una para sumar otra.');
+          showToast('Ya hay 20 voces sonando. Retira una para sumar otra.');
           return;
         }
         setBeingLevels((prev) => ({ ...prev, [id]: DEFAULT_BEING_LEVEL }));
@@ -266,7 +283,7 @@ export default function App() {
         sceneRef.current?.triggerAcousticPulse(colorDeSer(ser), id, 1400);
       }
     },
-    [handleDeactivateEyeBeing, handleFocusPermanentGeo, showToast],
+    [handleDeactivateEyeBeing, showToast],
   );
 
   const handleFeelSound = useCallback((ser: Ser) => {
@@ -309,6 +326,11 @@ export default function App() {
         soundRef.current?.setLayerLevel('water', DEFAULT_GEOPHONY_LEVEL);
         soundRef.current?.setEyeMode(true);
         setSoundEnabled(true);
+        // Fondo que suena siempre en Componer
+        const fondo = Object.entries(FONDO_COMPONER);
+        fondo.forEach(([id, nivel]) => soundRef.current?.activateEyeBeing(id, nivel));
+        setBeingLevels((prev) => ({ ...prev, ...FONDO_COMPONER }));
+        setEyeActiveIds(fondo.map(([id]) => id));
       } else {
         soundRef.current?.setEyeMode(false);
         setEyeActiveIds([]);
@@ -441,16 +463,13 @@ export default function App() {
   const sceneActiveSoundingIds = useMemo(() => {
     if (!contemplation) return [];
     const ids: string[] = [];
-    if (layerLevels.water > 0) ids.push('agua');
-    if (layerLevels.wind > 0) ids.push('viento');
-    if (layerLevels.rain > 0) ids.push('lluvia');
     for (const id of eyeActiveIds) {
       if ((beingLevels[id] ?? DEFAULT_BEING_LEVEL) > 0) {
         ids.push(id);
       }
     }
     return ids;
-  }, [contemplation, eyeActiveIds, beingLevels, layerLevels]);
+  }, [contemplation, eyeActiveIds, beingLevels]);
 
   // Mount Three.js YarumoScene
   useEffect(() => {
@@ -508,14 +527,7 @@ export default function App() {
   // Sync React state -> YarumoScene & SoundEngine
   useEffect(() => {
     sceneRef.current?.updateState({
-      modo,
-      etapa,
-      momento,
-      temporada,
-      grupo,
-      krause,
-      pasado,
-      canales,
+      ...filtrosEscena,
       selectedId,
       capa,
       reducedMotion,
@@ -546,6 +558,7 @@ export default function App() {
     soundEnabled,
     contemplation,
     sceneActiveSoundingIds,
+    filtrosEscena,
     activeVista,
   ]);
 
@@ -625,12 +638,6 @@ export default function App() {
 
   const showChrome = seccion === 'escuchar';
   const conHerramientas = showChrome || contemplation;
-  const alternarHumedal = () => {
-    if (pasado) {
-      eyeActiveIds.filter((i) => SER_MAP[i]?.grupo === 'posible').forEach(handleDeactivateEyeBeing);
-    }
-    setPasado(!pasado);
-  };
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-[#0f1d17] text-[#edf5ef] select-none">
@@ -707,7 +714,15 @@ export default function App() {
         </div>
       )}
 
-      {seccion === 'inicio' && <Inicio ir={irA} />}
+      {seccion === 'inicio' && (
+        <Inicio
+          ir={irA}
+          verCreditos={() => {
+            irA('arbol');
+            setEditorialTab('creditos');
+          }}
+        />
+      )}
       {seccion !== 'inicio' && (
         <header className="yc-cab">
           <div className="yc-marca">
@@ -791,11 +806,7 @@ export default function App() {
       {ayuda && conHerramientas && <Ayuda seccion={seccion} cerrar={() => setAyuda(false)} />}
       {((showChrome && !filtersOpen) || contemplation) && !ayuda && <Leyenda clase={seccion} />}
       {contemplation && !ayuda && (
-        <TuEspecimen
-          ids={sceneActiveSoundingIds}
-          filtros={filtros}
-          alCambiarPasado={alternarHumedal}
-        />
+        <TuEspecimen ids={sceneActiveSoundingIds} filtros={filtrosEscena} />
       )}
 
       {/* Discreet Left-Edge Sound Mixer (only in Eye / Contemplation View) */}
@@ -804,11 +815,8 @@ export default function App() {
           activeBeingIds={eyeActiveIds}
           selectedId={selectedId}
           beingLevels={beingLevels}
-          layerLevels={layerLevels}
           onChangeBeingLevel={handleChangeBeingLevel}
-          onChangeLayerLevel={handleChangeLayerLevel}
           onDeactivateBeing={handleDeactivateEyeBeing}
-          onFocusPermanentGeo={handleFocusPermanentGeo}
         />
       )}
 
@@ -830,6 +838,7 @@ export default function App() {
           filtros={filtros}
           open={drawerOpen}
           onToggleOpen={() => setDrawerOpen((o) => !o)}
+          getPista={(id) => soundRef.current?.pistaSonando(id) ?? null}
           onSelectSer={(id) => handleSelectSer(id, true)}
           onFeelSound={handleFeelSound}
           getAudioEnergy={getAudioEnergy}

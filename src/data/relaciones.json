@@ -1,51 +1,10 @@
 [
   {
-    "de": "hormigas",
-    "a": "yarumo",
-    "canal": "madera",
-    "punto": "tronco",
-    "texto": "La marcha de miles de hormigas hace vibrar el tallo hueco."
-  },
-  {
-    "de": "yarumo",
-    "a": "hormigas",
-    "canal": "madera",
-    "punto": "tronco",
-    "texto": "Las hormigas sienten por las patas cada temblor del árbol y salen a defenderlo."
-  },
-  {
-    "de": "suelo",
-    "a": "yarumo",
-    "canal": "suelo",
-    "punto": "raiz",
-    "texto": "Lo que se arrastra, come y abre aire bajo tierra rodea las raíces."
-  },
-  {
-    "de": "yarumo",
-    "a": "suelo",
-    "canal": "suelo",
-    "punto": "copa",
-    "texto": "Las hojas que caen todo el año alimentan la vida del suelo."
-  },
-  {
     "de": "agua",
     "a": "yarumo",
     "canal": "agua",
     "punto": "raiz",
     "texto": "El agua de abajo, el humedal que persiste, sostiene las raíces."
-  },
-  {
-    "de": "lluvia",
-    "a": "yarumo",
-    "canal": "aire",
-    "punto": "copa",
-    "texto": "La lluvia golpea las hojas grandes y baja por las ramas hasta el suelo."
-  },
-  {
-    "de": "lluvia",
-    "a": "rana",
-    "canal": "agua",
-    "texto": "La lluvia despierta el canto de la rana."
   },
   {
     "de": "viento",
@@ -69,82 +28,6 @@
     "texto": "El canto del bichofué posado en la copa llega a sus hojas."
   },
   {
-    "de": "yarumo",
-    "a": "siriri",
-    "canal": "aire",
-    "punto": "copa",
-    "texto": "La copa le ofrece percha y frutos al sirirí, que dispersa sus semillas."
-  },
-  {
-    "de": "yarumo",
-    "a": "murcielagos",
-    "canal": "aire",
-    "ultrasonido": true,
-    "punto": "copa",
-    "texto": "Los murciélagos se orientan con el eco de su voz en las hojas del yarumo."
-  },
-  {
-    "de": "murcielagos",
-    "a": "yarumo",
-    "canal": "aire",
-    "punto": "copa",
-    "texto": "El murciélago frutero come las infrutescencias y dispersa los frutos."
-  },
-  {
-    "de": "insectos",
-    "a": "yarumo",
-    "canal": "aire",
-    "punto": "copa",
-    "texto": "Las abejas zumban entre las flores y recogen su polen."
-  },
-  {
-    "de": "suelo",
-    "a": "rana",
-    "canal": "suelo",
-    "texto": "La rana escucha por las patas las vibraciones del suelo."
-  },
-  {
-    "de": "ardilla",
-    "a": "yarumo",
-    "canal": "madera",
-    "punto": "tronco",
-    "texto": "Los pasos de la ardilla por el tronco hacen vibrar la madera."
-  },
-  {
-    "de": "iguana",
-    "a": "yarumo",
-    "canal": "madera",
-    "punto": "tronco",
-    "texto": "El peso de la iguana sobre las ramas llega al tronco."
-  },
-  {
-    "de": "zarigueyas",
-    "a": "yarumo",
-    "canal": "madera",
-    "punto": "tronco",
-    "texto": "Al subir por el tronco en busca de frutos, las zarigüeyas hacen vibrar la madera."
-  },
-  {
-    "de": "yarumo",
-    "a": "zarigueyas",
-    "canal": "aire",
-    "punto": "copa",
-    "texto": "Sus frutos alimentan a las zarigüeyas, que dispersan las semillas."
-  },
-  {
-    "de": "urania",
-    "a": "yarumo",
-    "canal": "aire",
-    "punto": "copa",
-    "texto": "Dos veces al año las polillas Urania cruzan el valle y pasan junto a la copa."
-  },
-  {
-    "de": "agua",
-    "a": "aves_agua",
-    "canal": "agua",
-    "texto": "La cercanía del agua sostiene el paso del martín pescador."
-  },
-  {
     "de": "aves_agua",
     "a": "yarumo",
     "canal": "aire",
@@ -160,18 +43,11 @@
     "texto": "Coros de ranas de charca sonarían junto a sus raíces."
   },
   {
-    "de": "agua",
-    "a": "charca",
-    "canal": "agua",
-    "pasado": true,
-    "texto": "El agua estaría a la vista y las ranas tendrían dónde quedarse."
-  },
-  {
     "de": "coro_insectos",
     "a": "yarumo",
     "canal": "aire",
     "punto": "copa",
-    "texto": "El coro envuelve al árbol durante la noche."
+    "texto": "El canto de la cigarra envuelve al árbol durante el día."
   },
   {
     "de": "pellar",
@@ -220,14 +96,6 @@
     "punto": "raiz",
     "pasado": true,
     "texto": "Su llamada en serie recorrería la orilla hasta las raíces."
-  },
-  {
-    "de": "garrapatero",
-    "a": "yarumo",
-    "canal": "aire",
-    "punto": "copa",
-    "pasado": true,
-    "texto": "Las voces del grupo se posarían en la copa."
   },
   {
     "de": "rana_paisa",
@@ -286,10 +154,622 @@
     "texto": "Su canto marcaría el comienzo y el final del día junto a las raíces."
   },
   {
-    "de": "escarabajos",
+    "de": "arpa_agua",
+    "a": "yarumo",
+    "canal": "madera",
+    "punto": "tronco",
+    "desde": 2,
+    "texto": "Su sonido llega al yarumo por la madera y se siente al abrazar el tronco."
+  },
+  {
+    "de": "kalimba_agua",
+    "a": "yarumo",
+    "canal": "madera",
+    "punto": "tronco",
+    "desde": 2,
+    "texto": "Su sonido llega al yarumo por la madera y se siente al abrazar el tronco."
+  },
+  {
+    "de": "violin_agua",
+    "a": "yarumo",
+    "canal": "madera",
+    "punto": "tronco",
+    "desde": 2,
+    "texto": "Su sonido llega al yarumo por la madera y se siente al abrazar el tronco."
+  },
+  {
+    "de": "canto_humano",
+    "a": "yarumo",
+    "canal": "madera",
+    "punto": "tronco",
+    "desde": 2,
+    "texto": "La voz llega al yarumo por la madera y se siente al abrazar el tronco."
+  },
+  {
+    "de": "pisingo",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "copa",
+    "pasado": true,
+    "texto": "Sus silbidos pasarían sobre la copa al volar entre lagunas."
+  },
+  {
+    "de": "polla_agua",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "raiz",
+    "pasado": true,
+    "texto": "Sus cacareos llegarían desde los juncos hasta las raíces."
+  },
+  {
+    "de": "guacharaca",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "copa",
+    "pasado": true,
+    "texto": "Su coro ronco llegaría a la copa al amanecer."
+  },
+  {
+    "de": "cucarachero",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "raiz",
+    "pasado": true,
+    "texto": "Su dúo saldría de la vegetación densa cerca del tronco."
+  },
+  {
+    "de": "ventriamarillo",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "copa",
+    "pasado": true,
+    "texto": "Sus llamadas llegarían desde la copa."
+  },
+  {
+    "de": "espatulilla",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "copa",
+    "pasado": true,
+    "texto": "Su trino seco saldría de entre las hojas."
+  },
+  {
+    "de": "chinche_agua",
+    "a": "yarumo",
+    "canal": "agua",
+    "punto": "raiz",
+    "pasado": true,
+    "texto": "Su canto bajo el agua llegaría hasta las raíces."
+  },
+  {
+    "de": "yarumo",
+    "a": "coro_insectos",
+    "canal": "madera",
+    "texto": "La cigarra siente por las patas la vibración de la corteza donde se posa."
+  },
+  {
+    "de": "yarumo",
+    "a": "murcielagos",
+    "canal": "aire",
+    "ultrasonido": true,
+    "punto": "copa",
+    "texto": "Los murciélagos se orientan con el eco de su voz en las hojas del yarumo."
+  },
+  {
+    "de": "murcielagos",
+    "a": "yarumo",
+    "canal": "aire",
+    "texto": "El aleteo del murciélago frutero llega a la copa cuando viene de noche a comer sus frutos.",
+    "punto": "copa"
+  },
+  {
+    "de": "viento",
+    "a": "agua",
+    "canal": "aire",
+    "texto": "El viento riza la superficie del agua y cambia su sonido."
+  },
+  {
+    "de": "agua",
+    "a": "charca",
+    "canal": "agua",
+    "pasado": true,
+    "texto": "Las ranas de charca cantarían desde el agua quieta y por encima de su rumor, para hacerse oír."
+  },
+  {
+    "de": "agua",
+    "a": "hyloscirtus",
+    "canal": "agua",
+    "pasado": true,
+    "texto": "Canta junto al agua que corre, y su voz debe sobresalir sobre ese rumor."
+  },
+  {
+    "de": "agua",
+    "a": "antioquiense",
+    "canal": "agua",
+    "pasado": true,
+    "texto": "Pone sus huevos en hojas que cuelgan sobre quebradas, y canta junto al rumor del agua que corre."
+  },
+  {
+    "de": "agua",
+    "a": "atrapamoscas",
+    "canal": "agua",
+    "pasado": true,
+    "texto": "Vive junto a quebradas y ríos, y canta por encima del rumor del agua."
+  },
+  {
+    "de": "agua",
+    "a": "chinche_agua",
+    "canal": "agua",
+    "pasado": true,
+    "texto": "Bajo la superficie el sonido viaja más rápido y más lejos que en el aire, y lleva su canto."
+  },
+  {
+    "de": "agua",
+    "a": "arpa_agua",
+    "canal": "agua",
+    "desde": 2,
+    "texto": "El arpa de agua toma su voz del agua."
+  },
+  {
+    "de": "arpa_agua",
+    "a": "canto_humano",
+    "canal": "aire",
+    "desde": 2,
+    "texto": "La voz se teje con su sonido."
+  },
+  {
+    "de": "agua",
+    "a": "kalimba_agua",
+    "canal": "agua",
+    "desde": 2,
+    "texto": "La kalimba de agua toma su voz del agua."
+  },
+  {
+    "de": "kalimba_agua",
+    "a": "canto_humano",
+    "canal": "aire",
+    "desde": 2,
+    "texto": "La voz se teje con su sonido."
+  },
+  {
+    "de": "agua",
+    "a": "violin_agua",
+    "canal": "agua",
+    "desde": 2,
+    "texto": "El violín de agua toma su voz del agua."
+  },
+  {
+    "de": "violin_agua",
+    "a": "canto_humano",
+    "canal": "aire",
+    "desde": 2,
+    "texto": "La voz se teje con su sonido."
+  },
+  {
+    "de": "agua",
+    "a": "canto_humano",
+    "canal": "agua",
+    "desde": 2,
+    "texto": "La voz le canta al agua del humedal que persiste."
+  },
+  {
+    "de": "siriri",
+    "a": "bichofue",
+    "canal": "aire",
+    "texto": "Los llamados de alarma del sirirí ponen en guardia al bichofué cuando una rapaz cruza el cielo."
+  },
+  {
+    "de": "coro_insectos",
+    "a": "bichofue",
+    "canal": "aire",
+    "texto": "El bichofué caza insectos grandes, y el canto de la cigarra delata dónde está."
+  },
+  {
+    "de": "suelda",
+    "a": "bichofue",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "El bichofué responde a las llamadas del suelda cuando se acerca a sus perchas."
+  },
+  {
+    "de": "bichofue",
+    "a": "suelda",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "El suelda escucha los gritos del bichofué y defiende con llamadas su lugar en las ramas."
+  },
+  {
+    "de": "bichofue",
+    "a": "siriri",
+    "canal": "aire",
+    "texto": "El sirirí y el bichofué se avisan con llamadas cuando una rapaz se acerca."
+  },
+  {
+    "de": "gavilan",
+    "a": "siriri",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "El sirirí escucha el grito del gavilán y sale a perseguirlo para alejarlo."
+  },
+  {
+    "de": "siriri",
+    "a": "gavilan",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "El gavilán oye los gritos del sirirí que lo persigue para alejarlo de su territorio."
+  },
+  {
+    "de": "siriri",
+    "a": "suelda",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "Las alarmas del sirirí también ponen en guardia al suelda."
+  },
+  {
+    "de": "siriri",
+    "a": "ventriamarillo",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "El sirirí defiende su territorio con llamadas y persigue a otros atrapamoscas, como la elaenia."
+  },
+  {
+    "de": "ventriamarillo",
+    "a": "espatulilla",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "La espatulilla escucha las llamadas de la elaenia cuando las dos buscan insectos entre las hojas."
+  },
+  {
+    "de": "espatulilla",
+    "a": "ventriamarillo",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "La elaenia escucha el trino de la espatulilla en las mismas ramas donde ambas cazan insectos."
+  },
+  {
+    "de": "espatulilla",
+    "a": "cucarachero",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "Las llamadas de alarma de la espatulilla también ponen en guardia al cucarachero."
+  },
+  {
+    "de": "cucarachero",
+    "a": "espatulilla",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "El dúo del cucarachero llega a la espatulilla, que busca insectos en la misma vegetación."
+  },
+  {
+    "de": "espatulilla",
+    "a": "semillero",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "El semillero escucha las alarmas de la espatulilla y se esconde entre los pastos."
+  },
+  {
+    "de": "gavilan",
+    "a": "semillero",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "El grito del gavilán pone en alerta a los pájaros pequeños, que callan o se esconden."
+  },
+  {
+    "de": "semillero",
+    "a": "gavilan",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "Las llamadas del semillero entre los pastos le delatan al gavilán dónde está."
+  },
+  {
+    "de": "gavilan",
+    "a": "guacharaca",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "Ante el grito del gavilán, el grupo de guacharacas responde con llamadas de alerta."
+  },
+  {
+    "de": "guacharaca",
+    "a": "gavilan",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "Las llamadas de alerta de las guacharacas le avisan al gavilán que fue descubierto."
+  },
+  {
+    "de": "guacharaca",
+    "a": "cucarachero",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "El coro de las guacharacas al amanecer llega a la vegetación densa donde canta el cucarachero."
+  },
+  {
+    "de": "gavilan",
+    "a": "pellar",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "El pellar responde con gritos de alarma cuando ve al gavilán."
+  },
+  {
+    "de": "pellar",
+    "a": "pato_silbon",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "Los gritos de alarma del pellar avisan al pato silbón que se acerca un peligro."
+  },
+  {
+    "de": "pellar",
+    "a": "pisingo",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "La alarma del pellar hace levantar el vuelo a los pisingos."
+  },
+  {
+    "de": "pellar",
+    "a": "andarrios",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "El andarríos levanta el vuelo cuando escucha la alarma del pellar."
+  },
+  {
+    "de": "pellar",
+    "a": "aves_agua",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "La alarma del pellar avisa al martín pescador de un peligro en la orilla."
+  },
+  {
+    "de": "pellar",
+    "a": "polla_azul",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "La polla azul se esconde en los juncos cuando escucha la alarma del pellar."
+  },
+  {
+    "de": "pellar",
+    "a": "atrapamoscas",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "La alarma del pellar también pone en guardia al atrapamoscas en la orilla."
+  },
+  {
+    "de": "andarrios",
+    "a": "pellar",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "Los gritos del andarríos al levantar el vuelo también alertan al pellar."
+  },
+  {
+    "de": "andarrios",
+    "a": "aves_agua",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "El andarríos levanta el vuelo con un grito, y el martín pescador lo escucha desde su percha."
+  },
+  {
+    "de": "aves_agua",
+    "a": "andarrios",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "La matraca del martín pescador recorre la orilla y el andarríos la escucha mientras busca alimento."
+  },
+  {
+    "de": "aves_agua",
+    "a": "polla_agua",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "La matraca del martín pescador llega a los juncos donde se mueve la polla de agua."
+  },
+  {
+    "de": "atrapamoscas",
+    "a": "andarrios",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "El andarríos y el atrapamoscas recorren la misma orilla y se oyen entre sí."
+  },
+  {
+    "de": "pisingo",
+    "a": "pato_silbon",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "Los dos patos silbadores se oyen entre sí y a veces se juntan en las mismas lagunas."
+  },
+  {
+    "de": "pato_silbon",
+    "a": "pisingo",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "El pisingo responde a los silbidos del pato silbón desde el agua."
+  },
+  {
+    "de": "polla_agua",
+    "a": "polla_azul",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "Comparten los juncos de la orilla y se escuchan entre la vegetación."
+  },
+  {
+    "de": "polla_azul",
+    "a": "polla_agua",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "La polla de agua responde con cacareos a las voces de la polla azul."
+  },
+  {
+    "de": "chinche_agua",
+    "a": "polla_agua",
+    "canal": "agua",
+    "pasado": true,
+    "texto": "La polla de agua busca insectos acuáticos en la orilla, y el canto de la chinche delata dónde están."
+  },
+  {
+    "de": "charca",
+    "a": "chinche_agua",
+    "canal": "agua",
+    "pasado": true,
+    "texto": "Las chinches sentirían bajo el agua el coro de las ranas de charca."
+  },
+  {
+    "de": "charca",
+    "a": "rana_nodriza",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "En el coro, la ranita nodriza ajusta su canto para no quedar tapada por las ranas de charca."
+  },
+  {
+    "de": "rana_nodriza",
+    "a": "charca",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "Las ranas de charca escuchan a la ranita nodriza y cantan en los silencios que ella deja."
+  },
+  {
+    "de": "charca",
+    "a": "rana_paisa",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "La rana paisa ajusta su canto a los coros de las ranas de charca."
+  },
+  {
+    "de": "rana_paisa",
+    "a": "rana_nodriza",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "La ranita nodriza escucha a la rana paisa y canta en sus pausas."
+  },
+  {
+    "de": "rana_paisa",
+    "a": "savagei",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "Las ranas cantan por turnos en la noche y cada especie busca su propio espacio en el sonido."
+  },
+  {
+    "de": "antioquiense",
+    "a": "rana_paisa",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "La rana paisa escucha a la rana de cristal y canta en sus pausas."
+  },
+  {
+    "de": "savagei",
+    "a": "antioquiense",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "Las dos ranas de cristal cantan desde las hojas y se escuchan entre sí."
+  },
+  {
+    "de": "antioquiense",
+    "a": "savagei",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "La rana de cristal de Savage responde al canto de la rana de cristal de Antioquia."
+  },
+  {
+    "de": "antioquiense",
+    "a": "hyloscirtus",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "Junto a la quebrada, la rana chocolate escucha a las ranas de cristal que cantan desde las hojas."
+  },
+  {
+    "de": "hyloscirtus",
+    "a": "savagei",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "La rana de cristal de Savage escucha a la rana chocolate desde las hojas que cuelgan sobre la quebrada."
+  },
+  {
+    "de": "lluvia",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "copa",
+    "texto": "El yarumo recibe la lluvia en sus hojas grandes y la hace sonar en toda la copa."
+  },
+  {
+    "de": "lluvia",
+    "a": "agua",
+    "canal": "agua",
+    "texto": "La lluvia baja por el tronco y se suma al agua que persiste bajo las raíces."
+  },
+  {
+    "de": "lluvia",
+    "a": "charca",
+    "canal": "aire",
+    "pasado": true,
+    "texto": "Las ranitas de charca escucharían la lluvia y responderían con su coro."
+  },
+  {
+    "de": "lluvia",
+    "a": "rana_paisa",
+    "canal": "aire",
+    "texto": "La rana paisa escucha la lluvia y canta más cuando el aire queda húmedo."
+  },
+  {
+    "de": "agua_gorgoteo",
+    "a": "yarumo",
+    "canal": "agua",
+    "punto": "raiz",
+    "texto": "El yarumo escucha por sus raíces el gorgoteo del agua de abajo."
+  },
+  {
+    "de": "agua_goteo",
+    "a": "yarumo",
+    "canal": "agua",
+    "punto": "raiz",
+    "texto": "Las raíces del yarumo reciben el agua que gotea y se filtra en la tierra."
+  },
+  {
+    "de": "agua_perlado",
+    "a": "yarumo",
+    "canal": "agua",
+    "punto": "raiz",
+    "texto": "Las burbujas del agua de abajo suben cerca de las raíces del yarumo."
+  },
+  {
+    "de": "agua_perlado",
+    "a": "chinche_agua",
+    "canal": "agua",
+    "texto": "La chinche de agua siente bajo el agua el temblor de las burbujas."
+  },
+  {
+    "de": "viento_sitar",
+    "a": "yarumo",
+    "canal": "aire",
+    "punto": "copa",
+    "texto": "El viento mueve la copa y hace vibrar las hojas grandes."
+  },
+  {
+    "de": "hormigas",
+    "a": "yarumo",
+    "canal": "madera",
+    "punto": "tronco",
+    "texto": "La marcha de miles de hormigas hace vibrar el tallo hueco."
+  },
+  {
+    "de": "yarumo",
+    "a": "hormigas",
+    "canal": "madera",
+    "punto": "tronco",
+    "texto": "Las hormigas sienten por las patas cada temblor del árbol y salen a defenderlo."
+  },
+  {
+    "de": "escarabajo",
     "a": "yarumo",
     "canal": "suelo",
     "punto": "raiz",
-    "texto": "Pendiente de texto"
+    "texto": "El yarumo recibe por sus raíces el movimiento del escarabajo en la tierra."
+  },
+  {
+    "de": "yarumo",
+    "a": "rana_grillo",
+    "canal": "suelo",
+    "punto": "raiz",
+    "texto": "La rana grillo escucha por las patas las vibraciones que el árbol transmite al suelo."
+  },
+  {
+    "de": "lluvia",
+    "a": "rana_grillo",
+    "canal": "aire",
+    "texto": "La rana grillo escucha la lluvia y canta más después de ella."
   }
 ]

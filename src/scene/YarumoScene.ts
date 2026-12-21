@@ -1433,7 +1433,8 @@ export class YarumoScene {
         if (uPat > 1.5 && uPat < 2.5) extra = 0.85 * (1.0 - smoothstep(0.34, 0.42, rr));
         if (uPat > 2.5 && uPat < 3.5) { float dash = smoothstep(-0.25, 0.25, sin(atan(q.y, q.x) * 10.0)); rimCrisp *= dash; rimGlow *= dash; }
         if (uPat > 3.5 && uPat < 4.5) centerFill = 0.62;
-        if (uPat > 4.5) extra = 0.55 * smoothstep(0.55, 0.9, sin(q.y * 11.0)) * (1.0 - smoothstep(0.75, 0.85, rr));
+        if (uPat > 4.5 && uPat < 5.5) extra = 0.55 * smoothstep(0.55, 0.9, sin(q.y * 11.0)) * (1.0 - smoothstep(0.75, 0.85, rr));
+        if (uPat > 5.5) extra = 0.85 * (1.0 - smoothstep(0.05, 0.11, abs(rr - 0.42))) + 0.85 * (1.0 - smoothstep(0.14, 0.2, rr));
         float alpha = clamp((centerFill + rimCrisp * 0.78 + rimGlow * 0.3 + extra) * uOpacity, 0.0, 0.96);
         vec3 rimTint = mix(uColor, vec3(1.0), 0.22);
         vec3 col = mix(uColor, rimTint, clamp(rimCrisp * 0.72 + rimGlow * (0.38 + uRimBoost * 0.36), 0.0, 1.0));

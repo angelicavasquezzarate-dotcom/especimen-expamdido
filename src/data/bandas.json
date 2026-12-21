@@ -1,0 +1,278 @@
+{
+  "audios/agua_borboteo.mp3": {
+    "bajaHz": 110,
+    "altaHz": 2480,
+    "picoHz": 170,
+    "maxHz": 6000
+  },
+  "audios/agua_gorgoteo.mp3": {
+    "bajaHz": 110,
+    "altaHz": 2150,
+    "picoHz": 110,
+    "maxHz": 6000
+  },
+  "audios/agua_goteo.mp3": {
+    "bajaHz": 170,
+    "altaHz": 5340,
+    "picoHz": 2000,
+    "maxHz": 7000
+  },
+  "audios/agua_perlado.mp3": {
+    "bajaHz": 110,
+    "altaHz": 3920,
+    "picoHz": 1940,
+    "maxHz": 6000
+  },
+  "audios/andarrios.mp3": {
+    "bajaHz": 2370,
+    "altaHz": 7900,
+    "picoHz": 3830,
+    "maxHz": 11000
+  },
+  "audios/arpa_agua.mp3": {
+    "bajaHz": 300,
+    "altaHz": 2370,
+    "picoHz": 670,
+    "maxHz": 6000
+  },
+  "audios/atrapamoscas.mp3": {
+    "bajaHz": 3470,
+    "altaHz": 7360,
+    "picoHz": 6480,
+    "maxHz": 10000
+  },
+  "audios/bichofue.mp3": {
+    "bajaHz": 2840,
+    "altaHz": 6140,
+    "picoHz": 3830,
+    "maxHz": 8000
+  },
+  "audios/canto_humano.mp3": {
+    "bajaHz": 190,
+    "altaHz": 410,
+    "picoHz": 280,
+    "maxHz": 6000
+  },
+  "audios/chinche_agua.mp3": {
+    "bajaHz": 8570,
+    "altaHz": 16860,
+    "picoHz": 11220,
+    "maxHz": 22000
+  },
+  "audios/cigarra_1.mp3": {
+    "bajaHz": 3510,
+    "altaHz": 4370,
+    "picoHz": 3900,
+    "maxHz": 6000
+  },
+  "audios/cigarra_2.mp3": {
+    "bajaHz": 8030,
+    "altaHz": 20820,
+    "picoHz": 10400,
+    "maxHz": 22050
+  },
+  "audios/cigarra_3.mp3": {
+    "bajaHz": 4800,
+    "altaHz": 9910,
+    "picoHz": 7280,
+    "maxHz": 13000
+  },
+  "audios/cucarachero.mp3": {
+    "bajaHz": 2170,
+    "altaHz": 4760,
+    "picoHz": 2760,
+    "maxHz": 7000
+  },
+  "audios/escarabajo.mp3": {
+    "bajaHz": 520,
+    "altaHz": 2020,
+    "picoHz": 990,
+    "maxHz": 6000
+  },
+  "audios/espatulilla.mp3": {
+    "bajaHz": 3920,
+    "altaHz": 10960,
+    "picoHz": 5470,
+    "maxHz": 15000
+  },
+  "audios/gavilan.mp3": {
+    "bajaHz": 2170,
+    "altaHz": 4010,
+    "picoHz": 2860,
+    "maxHz": 6000
+  },
+  "audios/guacharaca.mp3": {
+    "bajaHz": 600,
+    "altaHz": 4610,
+    "picoHz": 930,
+    "maxHz": 6000
+  },
+  "audios/hormiga_azteca.mp3": {
+    "bajaHz": 170,
+    "altaHz": 7990,
+    "picoHz": 1360,
+    "maxHz": 11000
+  },
+  "audios/kalimba_agua.mp3": {
+    "bajaHz": 110,
+    "altaHz": 2520,
+    "picoHz": 110,
+    "maxHz": 6000
+  },
+  "audios/lluvia_hojas.mp3": {
+    "bajaHz": 150,
+    "altaHz": 12450,
+    "picoHz": 520,
+    "maxHz": 17000
+  },
+  "audios/martin_pescador.mp3": {
+    "bajaHz": 1680,
+    "altaHz": 5990,
+    "picoHz": 2730,
+    "maxHz": 8000
+  },
+  "audios/martin_pescador_2.mp3": {
+    "bajaHz": 1270,
+    "altaHz": 4910,
+    "picoHz": 2480,
+    "maxHz": 7000
+  },
+  "audios/murcielago.mp3": {
+    "bajaHz": 9780,
+    "altaHz": 15980,
+    "picoHz": 11020,
+    "maxHz": 21000
+  },
+  "audios/pato_silbon.mp3": {
+    "bajaHz": 2890,
+    "altaHz": 6610,
+    "picoHz": 4090,
+    "maxHz": 9000
+  },
+  "audios/pellar.mp3": {
+    "bajaHz": 2020,
+    "altaHz": 7670,
+    "picoHz": 4310,
+    "maxHz": 10000
+  },
+  "audios/pisingo.mp3": {
+    "bajaHz": 2670,
+    "altaHz": 5940,
+    "picoHz": 3850,
+    "maxHz": 8000
+  },
+  "audios/polla_agua.mp3": {
+    "bajaHz": 620,
+    "altaHz": 5280,
+    "picoHz": 1890,
+    "maxHz": 7000
+  },
+  "audios/polla_azul.mp3": {
+    "bajaHz": 390,
+    "altaHz": 6090,
+    "picoHz": 3010,
+    "maxHz": 8000
+  },
+  "audios/rana_chocolate.mp3": {
+    "bajaHz": 1610,
+    "altaHz": 2300,
+    "picoHz": 1720,
+    "maxHz": 6000
+  },
+  "audios/rana_cristal_antioquia.mp3": {
+    "bajaHz": 6520,
+    "altaHz": 9690,
+    "picoHz": 7580,
+    "maxHz": 13000
+  },
+  "audios/rana_cristal_savage.mp3": {
+    "bajaHz": 4330,
+    "altaHz": 4610,
+    "picoHz": 4480,
+    "maxHz": 6000
+  },
+  "audios/rana_grillo.mp3": {
+    "bajaHz": 3290,
+    "altaHz": 3770,
+    "picoHz": 3550,
+    "maxHz": 6000
+  },
+  "audios/rana_nodriza.mp3": {
+    "bajaHz": 2950,
+    "altaHz": 3320,
+    "picoHz": 3170,
+    "maxHz": 6000
+  },
+  "audios/rana_nodriza_2.mp3": {
+    "bajaHz": 2580,
+    "altaHz": 3340,
+    "picoHz": 2690,
+    "maxHz": 6000
+  },
+  "audios/rana_paisa.mp3": {
+    "bajaHz": 2430,
+    "altaHz": 3550,
+    "picoHz": 2730,
+    "maxHz": 6000
+  },
+  "audios/ranas_charca_1.mp3": {
+    "bajaHz": 1680,
+    "altaHz": 3360,
+    "picoHz": 2520,
+    "maxHz": 6000
+  },
+  "audios/ranas_charca_2.mp3": {
+    "bajaHz": 1640,
+    "altaHz": 3290,
+    "picoHz": 2520,
+    "maxHz": 6000
+  },
+  "audios/ranas_charca_3.mp3": {
+    "bajaHz": 1810,
+    "altaHz": 3060,
+    "picoHz": 2630,
+    "maxHz": 6000
+  },
+  "audios/semillero.mp3": {
+    "bajaHz": 6010,
+    "altaHz": 9990,
+    "picoHz": 8100,
+    "maxHz": 13000
+  },
+  "audios/siriri.mp3": {
+    "bajaHz": 4690,
+    "altaHz": 8760,
+    "picoHz": 6160,
+    "maxHz": 12000
+  },
+  "audios/suelda.mp3": {
+    "bajaHz": 2370,
+    "altaHz": 8660,
+    "picoHz": 3290,
+    "maxHz": 12000
+  },
+  "audios/ventriamarillo.mp3": {
+    "bajaHz": 2610,
+    "altaHz": 3850,
+    "picoHz": 3340,
+    "maxHz": 6000
+  },
+  "audios/viento.mp3": {
+    "bajaHz": 110,
+    "altaHz": 900,
+    "picoHz": 110,
+    "maxHz": 6000
+  },
+  "audios/viento_sitar.mp3": {
+    "bajaHz": 130,
+    "altaHz": 950,
+    "picoHz": 710,
+    "maxHz": 6000
+  },
+  "audios/violin_agua.mp3": {
+    "bajaHz": 110,
+    "altaHz": 690,
+    "picoHz": 240,
+    "maxHz": 6000
+  }
+}

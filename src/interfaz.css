@@ -114,7 +114,34 @@ aside[aria-label="Ficha de escucha del ser seleccionado"]{top:auto!important;lef
 .yc-rel strong{font-size:14px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:5px}.yc-rel strong span:not(.yc-gl){color:#9be4b7}
 .yc-cerca{border-top:1px solid #d6eadf22;padding-top:8px}
 .arb .corrido p{margin:0 0 16px;max-width:36em}
-@media(min-width:641px){.yc-red-cab{cursor:default!important}}
-@media(max-width:640px){.yc-red{top:auto;left:10px;right:10px;bottom:10px;width:auto;max-height:56dvh}.yc-red-cab{cursor:pointer;padding:11px 14px}.yc-red:not(.ab) .yc-red-cue{display:none}.yc-red-cab{display:flex;justify-content:space-between;align-items:baseline}.yc-red-cab span::after{content:"  Ver";color:#edf5ef;text-decoration:underline;margin-left:8px}.yc-red.ab .yc-red-cab span::after{content:"  Cerrar"}
+.yc-red-cab{cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.yc-red:not(.ab) .yc-red-cue{display:none}.yc-red:not(.ab) .yc-red-cab{padding-bottom:12px}.yc-red-cab span::after{content:"  Ver";color:#edf5ef;text-decoration:underline;margin-left:8px}.yc-red.ab .yc-red-cab span::after{content:"  Ocultar"}
+@media(max-width:640px){.yc-red{top:auto;left:10px;right:10px;bottom:10px;width:auto;max-height:56dvh}.yc-red-cab{cursor:pointer;padding:11px 14px}.yc-red:not(.ab) .yc-red-cue{display:none}.yc-red-cab{display:flex;justify-content:space-between;align-items:baseline}
 aside[aria-label="Mezclador de sonidos"]{bottom:76px!important}}
 .yc-hum{margin:2px 0 12px;cursor:pointer;font-family:inherit}
+
+/* Frecuencias de la mezcla (Componer) */
+.yc-bandas { margin: 10px 0 12px; }
+.yc-bandas h3 { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #dcebe2; margin: 0 0 4px; }
+.yc-bandas > p { font-size: 11.5px; line-height: 1.35; color: #9eb5a7; margin: 0 0 8px; }
+.yc-bandas ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.yc-bandas li { display: grid; grid-template-columns: 6.8em 1fr 8.2em; align-items: center; gap: 6px; font-size: 11px; color: #d9eae0; }
+.yc-bandas .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yc-bandas .eje { position: relative; height: 8px; border-radius: 4px; background: rgba(255,255,255,.06); }
+.yc-bandas .eje i { position: absolute; top: 0; bottom: 0; border-radius: 4px; opacity: .85; }
+.yc-bandas .v { font-family: ui-monospace, monospace; font-size: 10px; color: #9eb5a7; text-align: right; white-space: nowrap; }
+.yc-bandas .esc { position: relative; height: 14px; margin: 3px calc(8.2em + 6px) 0 calc(6.8em + 6px); font-size: 9.5px; color: #7f978a; }
+.yc-bandas .esc span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.yc-bandas .esc span:first-child { transform: none; }
+
+.yc-creditos { margin-top: 14px; background: none; border: 0; padding: 4px 0; color: #9eb5a7; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.yc-creditos:hover { color: #e8f4ec; }
+
+/* Volúmenes de Componer: en el computador siempre a la vista; en el celular, pestaña desplegable */
+.yc-mix-cab{display:none}
+@media(max-width:640px){
+  .yc-mix{bottom:auto!important;max-height:calc(100dvh - 140px)}
+  .yc-mix-cab{display:flex;gap:10px;align-items:baseline;justify-content:space-between;background:#0c1712f2;border:1px solid #d6eadf2b;border-radius:12px;color:#edf5ef;font:500 13px "DM Sans",system-ui,sans-serif;padding:8px 12px;cursor:pointer;margin-bottom:6px}
+  .yc-mix-cab span{color:#edf5ef;text-decoration:underline;font-weight:400}
+  .yc-mix:not(.ab) .yc-mix-cue{display:none}
+  .yc-mix.ab .yc-mix-cue{background:#0c1712f2!important}
+}

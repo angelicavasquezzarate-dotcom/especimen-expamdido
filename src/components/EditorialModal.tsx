@@ -3,7 +3,40 @@ import { TEXTOS, type TextoInvitacion } from '../data/yarumoData';
 import { BotanicalPlate } from './BotanicalPlateFallback';
 import type { Seccion } from './Navegacion';
 
-export type EditorialTab = 'arbol' | 'escuchar';
+export type EditorialTab = 'arbol' | 'escuchar' | 'experiencia' | 'creditos';
+
+/** Formulario «Compartir mi experiencia» (respuestas privadas en el Drive del proyecto). */
+const FORMULARIO =
+  'https://docs.google.com/forms/d/e/1FAIpQLSfnk3Hd4UJqXo66mH0biA11Rq2fm-4eT01Qg5NUzAnVPWj8Vw/viewform';
+
+const CREDITOS: [string, string[]][] = [
+  ['Concepción, dirección artística y creación instalación sonora', ['Leonel Vásquez']],
+  [
+    'Investigación, curaduría de contenidos, textos y diseño interactivo web',
+    ['Angélica Vásquez Zárate'],
+  ],
+  ['Composición sonora y masterización archivo sonoro', ['Carolina Ortiz Cerón']],
+  ['Asesores científicos', ['Mario Quijano', 'Mauricio Rivera']],
+  [
+    'Participantes de los laboratorios de escucha relacional',
+    [
+      'Alejandro Sánchez',
+      'Daniel Londoño',
+      'Fabio Ceballos',
+      'Jair Pérez',
+      'Johnny Larrea',
+      'Laura Lopera',
+      'María Isabel González',
+      'Patricia Fernández',
+      'Sara Arango',
+    ],
+  ],
+  [
+    'Limpieza archivo sonoro biofonías',
+    ['Alexander Valdivieso Torres', 'Daniel Esteban Silva Casas'],
+  ],
+  ['Agradecimientos', ['Carolina Chacón', 'Claudia Medina', 'Jardín Botánico de Medellín']],
+];
 
 interface EditorialModalProps {
   open: boolean;
@@ -64,6 +97,30 @@ export function EditorialModal({
             >
               Invitaciones
             </button>
+            <span className="text-[#5e7567]">·</span>
+            <button
+              type="button"
+              onClick={() => onChangeTab('experiencia')}
+              className={`cursor-pointer transition-colors ${
+                tab === 'experiencia'
+                  ? 'text-white font-semibold'
+                  : 'text-[#9ab2a4] hover:text-[#dcebe2]'
+              }`}
+            >
+              Mi experiencia
+            </button>
+            <span className="text-[#5e7567]">·</span>
+            <button
+              type="button"
+              onClick={() => onChangeTab('creditos')}
+              className={`cursor-pointer transition-colors ${
+                tab === 'creditos'
+                  ? 'text-white font-semibold'
+                  : 'text-[#9ab2a4] hover:text-[#dcece2]'
+              }`}
+            >
+              Créditos
+            </button>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -113,48 +170,39 @@ export function EditorialModal({
                 <div className="rel">
                   <div className="corrido">
                     <p>
-                      Hace unos quince años una semilla de yarumo germinó bajo una palma, en la Sala
-                      Abierta del Parque Explora. Todo indica que lo hizo sola. Creció rápido hacia
-                      la luz, como las especies pioneras, las primeras en llegar a un claro. Su
-                      nombre también habita el territorio, en lugares como Yarumal y Yarumito.
+                      Hace unos quince años, una semilla de yarumo encontró un lugar para germinar
+                      bajo una palma, en la Sala Abierta del Parque Explora. Nadie recuerda haberla
+                      sembrado. Creció buscando la luz, como hacen las especies pioneras cuando
+                      encuentran un espacio para comenzar de nuevo.
                     </p>
                     <p>
-                      La tierra donde echó raíces guarda otra historia. Según la memoria del lugar,
-                      hasta hace cuarenta o cincuenta años el corredor que hoy ocupan el Parque
-                      Norte, el Jardín Botánico, Explora y la Universidad de Antioquia era un
-                      humedal, con lagunas, garzas y coros de ranas. Calles y edificios lo
-                      cubrieron, aunque el agua permanece. La sala está bajo el nivel freático, y
-                      cada día se bombea para evitar que se inunde. De aquel sistema sobrevive el
-                      lago del Parque Norte.
+                      La tierra que la recibió tiene una historia más antigua. Hasta hace unos
+                      cincuenta años, el corredor que hoy ocupan el Parque Norte, el Jardín
+                      Botánico, Explora y la Universidad de Antioquia estaba habitado por humedales,
+                      lagunas, garzas y coros de ranas. La ciudad fue cubriendo ese mundo con calles
+                      y edificios, pero el agua no desapareció. Permanece bajo la superficie. El
+                      lago del Parque Norte conserva parte de aquella geografía.
                     </p>
                     <p>
-                      En su juventud una poda cortó el tronco. Desde la herida siguió creciendo y se
-                      dividió en dos ejes, un fenómeno que los inventarios forestales llaman{' '}
-                      <em>reiteración</em>. La obra retoma esa palabra como persistencia, la del
-                      árbol que vuelve a brotar y la del relato que, al repetirse, mantiene presente
-                      el agua oculta.
+                      El yarumo también lleva las marcas de su propia historia. Una poda cortó su
+                      tronco durante los primeros años de crecimiento. De aquella herida surgieron
+                      dos ejes que continuaron creciendo juntos. Hoy es el único árbol del Parque
+                      con esta forma, dos troncos que nacen de una misma historia. Alcanza unos ocho
+                      metros de altura.
                     </p>
                     <p>
-                      Pequeñas cicatrices recuerdan otro tiempo, cuando se abrían para mostrar a los
-                      visitantes las hormigas que viven dentro del tallo. Esa práctica terminó. Hoy,
-                      alrededor de su ronda, comienza la conversación con quienes recorren la sala.
+                      Los yarumos viven alrededor de treinta años. Este ha recorrido aproximadamente
+                      la mitad de su vida. Cuando llegue el momento de caer, su ausencia abrirá un
+                      claro para que otras especies encuentren la luz y comiencen a crecer.
                     </p>
                     <p>
-                      Un yarumo vive unos treinta años, y este va por la mitad de su vida. Cuando
-                      caiga abrirá un claro donde germinarán otras especies.
-                    </p>
-                    <p>
-                      Un ser vivo se prolonga en aquello que lo sostiene. Este yarumo continúa en
-                      las hormigas, las aves, el agua y las personas que lo escuchan. La obra llama
-                      espécimen expandido a esa trama, que tiene largo, ancho, profundidad y tiempo,
-                      y se sostiene en una resonancia de dos direcciones, percibir y ser percibido.
-                    </p>
-                    <p>
-                      La instalación invita a pensar las plantas como seres capaces de percibir su
-                      entorno, guardar huellas de lo vivido y comunicarse con otras especies. Busca
-                      una restauración acústica. Hace sonar en el árbol las voces de un territorio
-                      sano, como llamado para que vuelvan las que faltan. Quien lo abraza forma
-                      parte del espécimen.
+                      Escuchar al yarumo permite aproximarse a las huellas de un territorio cuya
+                      historia permanece en el agua, en los cuerpos y en las voces que todavía lo
+                      habitan. Al abrazarlo, nuestro cuerpo entra en contacto con esas historias.
+                      Quizás podamos reconocernos entonces como seres anfibios, recuperar nuestros
+                      vínculos afectivos con los humedales y restablecer nuestra capacidad de
+                      reconocernos como parte de esos mundos, de sus relaciones y de las formas de
+                      vida que aún pueden volver a sonar.
                     </p>
                   </div>
                 </div>
@@ -201,11 +249,51 @@ export function EditorialModal({
             </article>
           )}
 
+          {tab === 'experiencia' && (
+            <section aria-label="Mi experiencia" className="space-y-4">
+              <h2 className="font-serif text-3xl font-semibold text-[#f3faf5]">Mi experiencia</h2>
+              <p className="text-[15px] leading-relaxed text-[#dcebe1]">
+                Tu escucha también forma parte de esta obra. Te invitamos a contarnos cómo fue tu
+                encuentro con el yarumo, frente al árbol en el Parque Explora o en esta página. Son
+                unas pocas preguntas y te tomará dos minutos.
+              </p>
+              <a
+                href={FORMULARIO}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#52b77a] hover:bg-[#62c78a] px-4 py-2 text-sm font-medium text-[#08140d] transition-colors cursor-pointer"
+              >
+                <span>Compartir mi experiencia</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </section>
+          )}
+
+          {tab === 'creditos' && (
+            <section aria-label="Créditos" className="space-y-5">
+              <h2 className="font-serif text-3xl font-semibold text-[#f3faf5]">Créditos</h2>
+              <dl className="space-y-4">
+                {CREDITOS.map(([rol, nombres]) => (
+                  <div key={rol}>
+                    <dt className="text-[12px] uppercase tracking-[0.08em] text-[#8ea799]">
+                      {rol}
+                    </dt>
+                    {nombres.map((n) => (
+                      <dd key={n} className="text-[15px] leading-relaxed text-[#e8f4ec]">
+                        {n}
+                      </dd>
+                    ))}
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+
           {tab === 'escuchar' && (
             <>
               <p className="text-[15px] leading-relaxed text-[#dcebe1]">
-                Invitaciones para estar frente al árbol. Léalas junto al tronco, con la mano o el
-                oído sobre la corteza, o active cada escena directamente en el yarumo interactivo.
+                Invitaciones para recorrer el yarumo desde la página. Cada una propone una escucha,
+                y el botón «Explorar esta escucha en el árbol» lo lleva directo a ella.
               </p>
 
               <div className="space-y-3.5">
@@ -221,6 +309,11 @@ export function EditorialModal({
                       <h3 className="font-serif text-2xl font-semibold text-[#f3faf5]">{inv.t}</h3>
                     </div>
                     <p className="text-sm leading-relaxed text-[#d7e6dd]">{inv.p}</p>
+                    {inv.pagina && (
+                      <p className="text-sm leading-relaxed text-[#d7e6dd]">
+                        <strong className="text-[#bfe9cf]">En la página.</strong> {inv.pagina}
+                      </p>
+                    )}
                     <div className="pt-1">
                       <button
                         type="button"
@@ -233,56 +326,42 @@ export function EditorialModal({
                     </div>
                   </article>
                 ))}
-              </div>
-
-              <div className="rounded-xl bg-white/[0.03] border border-white/10 px-4 py-3 text-xs text-[#b7cbc0]">
-                Estos textos tendrán versión en Lengua de Señas Colombiana y en audio.
-              </div>
-
-              <footer className="border-t border-white/10 pt-4 space-y-3 text-xs leading-relaxed text-[#9cb3a5]">
-                <p className="text-[#dcebe1]">
-                  Árboles Fónicos pasa de la memoria histórica a una justicia ecosistémica. Escuchar
-                  a un árbol es reconocer a todos los seres que lo hacen posible.
-                </p>
-                <p>
-                  Fuentes · inventario forestal y de fauna del Parque Explora (2025), estudios de
-                  ruido y humedales del Valle de Aburrá, literatura sobre la relación entre{' '}
-                  <em>Cecropia</em> y las hormigas <em>Azteca</em> y sobre la dispersión de sus
-                  frutos por aves y murciélagos.
-                </p>
-                <div className="pt-1 space-y-1.5">
-                  <h4 className="font-serif text-sm font-semibold text-[#e8f4ec]">Ficha técnica</h4>
-                  <ul className="list-disc pl-4 space-y-1 text-[#b5cabe]">
-                    <li>Espécimen expandido del yarumo · Yarumo polifónico, 2026</li>
-                    <li>Concepción, dirección artística y composición sonora · Leonel Vásquez</li>
-                    <li>
-                      Investigación, curaduría de contenidos y textos · Angélica Vásquez Zárate
-                    </li>
-                    <li>Fotografía · Angélica Vásquez Zárate</li>
-                    <li>
-                      Residencia Inteligencia Natural · Parque Explora y Área Metropolitana del
-                      Valle de Aburrá
-                    </li>
-                    <li>Desarrollo · React, Three.js y Web Audio API</li>
-                  </ul>
-                </div>
-                <div className="pt-1 space-y-1.5">
-                  <h4 className="font-serif text-sm font-semibold text-[#e8f4ec]">
-                    Agradecimientos
-                  </h4>
-                  <p>
-                    A los miembros de la comunidad que caminaron, escucharon y recordaron con
-                    nosotros durante el laboratorio de investigación-creación de noviembre de 2026.
-                    Al equipo del Parque Explora, que nos acompañó con mucha dedicación en todo el
-                    proceso, al biólogo que cuida con tanto amor al yarumo y a los mediadores que
-                    comparten su historia con cada visitante. Al botánico Mario Quijano Abril y al
-                    herpetólogo Mauricio Rivera Correa, por abrirnos la puerta a la vida de las
-                    plantas y de las ranas del valle. Y a todas las personas que, con sus estudios y
-                    memorias sobre el agua, la fauna y la flora del Valle de Aburrá, hicieron
-                    posible este espécimen.
+                <article className="rounded-xl bg-white/[0.035] border border-white/10 p-4 sm:p-5 space-y-2.5">
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="font-mono text-xs text-[#52b77a]">
+                      {String(TEXTOS.length + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="font-serif text-2xl font-semibold text-[#f3faf5]">Componer</h3>
+                  </div>
+                  <p className="text-sm leading-relaxed text-[#d7e6dd]">
+                    En Componer, el yarumo suena siempre acompañado por el viento, el agua, la
+                    cigarra andina y la chinche de agua. A estas voces puedes sumar hasta 20 seres
+                    más y crear tu propio espécimen sonoro.
                   </p>
-                </div>
-              </footer>
+                  <p className="text-sm leading-relaxed text-[#d7e6dd]">
+                    En la página, entra a «Componer» y toca los círculos para agregar o retirar las
+                    voces. Ajusta el volumen de cada una en el panel correspondiente. En «Tu
+                    espécimen» podrás ver las relaciones entre los seres que elegiste y las
+                    frecuencias en las que suenan. Así podrás explorar cómo se entrelazan sus voces
+                    sin que unas oculten a otras.
+                  </p>
+                  <p className="text-sm leading-relaxed text-[#d7e6dd]">
+                    En el celular, los controles de volumen y «Tu espécimen» están en pestañas
+                    desplegables. Tócalas para abrirlas y vuelve a tocarlas para regresar a la vista
+                    del árbol.
+                  </p>
+                  <div className="pt-1">
+                    <button
+                      type="button"
+                      onClick={() => onIr('componer')}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#52b77a]/18 hover:bg-[#52b77a]/28 border border-[#52b77a]/55 px-3.5 py-1.5 text-xs font-medium text-[#d8ffe6] transition-colors cursor-pointer"
+                    >
+                      <span>Ir a Componer</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </article>
+              </div>
             </>
           )}
         </div>

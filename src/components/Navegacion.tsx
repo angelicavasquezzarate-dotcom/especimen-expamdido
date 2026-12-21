@@ -1,4 +1,9 @@
-import { TIPOS_SER, glifoSer, type TipoSer } from '../data/yarumoData';
+import { SERES, TIPOS_SER, glifoSer, type TipoSer } from '../data/yarumoData';
+
+/** Solo los tipos que tienen algún ser en la página. */
+const TIPOS_PRESENTES = (Object.keys(TIPOS_SER) as TipoSer[]).filter((k) =>
+  SERES.some((s) => s.tipoSer === k),
+);
 
 export type Seccion = 'inicio' | 'arbol' | 'escuchar' | 'componer';
 
@@ -24,9 +29,9 @@ const GUIAS: Partial<Record<Seccion, { t: string; p: string[] }>> = {
   componer: {
     t: 'Cómo componer',
     p: [
-      'Toca un círculo para sumar su voz. El agua, la lluvia y el viento ya están sonando.',
-      'Mira cómo crecen las conexiones entre los seres que reuniste.',
-      'Sube o baja cada voz en el mezclador, o toca de nuevo su círculo para retirarla. Caben hasta 12.',
+      'El viento, el agua, la cigarra andina y la chinche de agua ya están sonando. Toca un círculo para sumar otra voz.',
+      'Mira cómo crecen las conexiones y en qué frecuencias suena cada voz.',
+      'Sube o baja cada voz en el mezclador, o toca de nuevo su círculo para retirarla. Puedes sumar hasta 20.',
     ],
   },
 };
@@ -60,7 +65,7 @@ export function Glifo({ tipo }: { tipo: TipoSer }) {
 export function Leyenda({ clase }: { clase: string }) {
   return (
     <ul className={'yc-ley ' + clase} aria-label="Qué significa cada burbuja">
-      {(Object.keys(TIPOS_SER) as TipoSer[]).map((k) => (
+      {TIPOS_PRESENTES.map((k) => (
         <li key={k}>
           <Glifo tipo={k} />
           {TIPOS_SER[k].n}
@@ -71,15 +76,16 @@ export function Leyenda({ clase }: { clase: string }) {
 }
 
 /** Portada: el árbol en puntos de luz y la entrada a las tres secciones. */
-export function Inicio({ ir }: { ir: (s: Seccion) => void }) {
+export function Inicio({ ir, verCreditos }: { ir: (s: Seccion) => void; verCreditos: () => void }) {
   return (
     <main className="yc-inicio">
       <div className="yc-inicio-caja">
         <h1>Yarumo polifónico</h1>
-        <p className="yc-sub">Espécimen expandido del yarumo</p>
+        <p className="yc-sub">Espécimen expandido</p>
         <p className="yc-intro">
-          En la Sala Abierta del Parque Explora vive un yarumo de dos ejes. Bajo sus raíces persiste
-          el agua de un antiguo humedal.
+          En la Sala Abierta del Parque Explora habita un yarumo. Bajo sus raíces persiste el agua
+          de un antiguo humedal, cuyas relaciones ecológicas cobran voz mediante la interacción y la
+          escucha.
         </p>
         <nav aria-label="Secciones">
           {SECCIONES.map((s) => (
@@ -89,6 +95,9 @@ export function Inicio({ ir }: { ir: (s: Seccion) => void }) {
             </button>
           ))}
         </nav>
+        <button type="button" className="yc-creditos" onClick={verCreditos}>
+          Créditos
+        </button>
       </div>
     </main>
   );

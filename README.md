@@ -28,13 +28,14 @@ subcarpeta.
 | --- | --- |
 | `src/App.tsx` | Estado general y navegación entre Inicio, El árbol, Escuchar y Componer |
 | `src/components/` | Portada y encabezado (`Navegacion.tsx`), barra inferior (`BottomDock.tsx`), ficha de cada ser (`BeingDrawer.tsx`), ventana del árbol (`EditorialModal.tsx`), mezclador (`EyeMixer.tsx`) y panel de conexiones de Componer (`TuEspecimen.tsx`) |
-| `src/data/seres.json` | Los 33 seres: nombre, especie, posición, textos y tipo |
+| `src/data/seres.json` | Los 41 seres: nombre, especie, posición, textos y tipo |
 | `src/data/relaciones.json` | Quién escucha a quién |
 | `src/data/audios.ts` | Qué grabación corresponde a cada ser y su crédito |
 | `src/data/yarumoData.ts` | Etapas, momentos, temporadas, filtros e invitaciones |
 | `src/audio/soundEngine.ts` | Motor de sonido (Web Audio API) |
 | `src/scene/` | Escena 3D (Three.js) |
 | `public/audios/` | Grabaciones en MP3 |
+| `public/espectros/` | Espectrogramas de cada grabación (banda de frecuencia en `src/data/bandas.json`) |
 
 ## Audios
 
@@ -42,11 +43,17 @@ Los archivos de `public/audios/` se publican tal como están. Los masterizados p
 no deben recomprimirse, recortarse ni normalizarse. Si el servidor optimiza medios de forma
 automática, conviene desactivarlo para esta carpeta.
 
+- La obra usa 46 grabaciones masterizadas por Carolina Ortiz, descritas en `src/data/audios.ts`.
+  Solo suenan esas grabaciones. Los seres sin grabación no tienen sonido.
+- Cuando un ser tiene varias pistas (cigarra, ranas de charca, ranita nodriza, martín pescador),
+  suenan por turnos. Las cuatro aguas y los dos vientos son seres distintos.
+- Algunas grabaciones muy suaves (lluvia, hormigas, murciélago) se realzan al reproducirlas, con
+  un limitador. El archivo no se modifica.
 - Cada audio se descarga cuando el visitante toca el ser, no al abrir la página.
-- En Escuchar, las grabaciones masterizadas suenan directo, sin efectos, y el ambiente se silencia.
-- En Componer entran al bus general con compresor, hasta 12 voces además de agua, lluvia y viento.
-- Los seres sin grabación usan sonido sintetizado. Para sumar una grabación se copia el MP3 en
-  `public/audios/` y se agrega su entrada en `src/data/audios.ts`.
+- Escuchar y Componer usan la misma salida, con un limitador de picos. Cada voz se ubica en 3D
+  (izquierda o derecha y distancia a la cámara) sin filtrarla, y entra y sale con fundidos cortos.
+- En Componer suenan siempre el viento, el agua, la cigarra andina y la chinche de agua, y se
+  pueden sumar hasta 20 voces más.
 
 ## Servidor
 

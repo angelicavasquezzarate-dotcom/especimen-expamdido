@@ -94,13 +94,17 @@ export interface SerJson {
   tipoSer: TipoSer;
   momentoTexto?: string;
   climaTexto?: string;
+  frase?: string;
+  plural?: boolean;
 }
 
 /** Tipo visual de cada ser: define su glifo en la leyenda y su dibujo en la escena. */
-export type TipoSer = 'aves' | 'ranas' | 'mamiferos' | 'insectos' | 'arbol' | 'agua';
+export type TipoSer = 'aves' | 'ranas' | 'mamiferos' | 'insectos' | 'arbol' | 'agua' | 'humanos';
 
 export interface Ser {
   id: string;
+  frase: string;
+  plural: boolean;
   tipoSer: TipoSer;
   momentoTexto: string;
   climaTexto: string;
@@ -146,6 +150,8 @@ export interface Relacion {
 export interface TextoInvitacion {
   t: string;
   p: string;
+  /** Qué hacer en la página para vivir esta escucha. */
+  pagina?: string;
   vista: VistaId;
   focoSer: string;
   capa?: CapaVisual;
@@ -248,9 +254,17 @@ export const TEMPORADAS: Temporada[] = [
 ];
 
 export const KRAUSE: Record<CategoriaKrause, KrauseInfo> = {
-  biofonia: { n: 'Biofonía', c: '#52b77a', t: 'Voces de seres vivos no humanos' },
+  biofonia: {
+    n: 'Biofonía',
+    c: '#52b77a',
+    t: 'Voces de seres vivos no humanos',
+  },
   geofonia: { n: 'Geofonía', c: '#3fa7d6', t: 'Agua, clima y suelo' },
-  antropofonia: { n: 'Antropofonía', c: '#e88b3d', t: 'Sonidos de la ciudad y actividad humana' },
+  antropofonia: {
+    n: 'Antropofonía',
+    c: '#e88b3d',
+    t: 'Instrumentos de agua y voz humana',
+  },
 };
 
 export const GRUPOS: Record<GrupoId, GrupoInfo> = {
@@ -272,8 +286,8 @@ export const GRUPOS: Record<GrupoId, GrupoInfo> = {
     t: 'El agua de abajo, la lluvia y el viento',
   },
   posible: {
-    n: 'Voces posibles',
-    t: 'Voces del humedal, solo con «Otro pasado posible»',
+    n: 'Voces del humedal',
+    t: 'Las voces que sonarían si el humedal siguiera aquí',
   },
 };
 
@@ -311,16 +325,28 @@ export function describirCuandoSuena(s: Ser): string {
     frase = `Desde «${inicio}» hasta «${fin}»`;
   }
   if (s.pasado) {
-    return `Solo con «Otro pasado posible» (${frase.charAt(0).toLowerCase()}${frase.slice(1)})`;
+    return `Con «Voces del humedal» (${frase.charAt(0).toLowerCase()}${frase.slice(1)})`;
   }
   return frase;
 }
 
 export const CANALES: Record<CanalId, CanalInfo> = {
-  madera: { n: 'Madera', c: '#d89b3c', t: 'La vibración que recorre el tronco hueco' },
+  madera: {
+    n: 'Madera',
+    c: '#d89b3c',
+    t: 'La vibración que recorre el tronco hueco',
+  },
   aire: { n: 'Aire', c: '#54b67f', t: 'Cantos, gritos, lluvia y viento' },
-  suelo: { n: 'Suelo', c: '#b87a52', t: 'Lo que tiembla y se mueve bajo tierra' },
-  agua: { n: 'Agua', c: '#3fa7d6', t: 'El agua que sostiene, despierta y lleva' },
+  suelo: {
+    n: 'Suelo',
+    c: '#b87a52',
+    t: 'Lo que tiembla y se mueve bajo tierra',
+  },
+  agua: {
+    n: 'Agua',
+    c: '#3fa7d6',
+    t: 'El agua que sostiene, despierta y lleva',
+  },
 };
 
 export const VISTAS: VistaPreset[] = [
@@ -331,7 +357,13 @@ export const VISTAS: VistaPreset[] = [
     position: [0.6, 4.1, 14.2],
     target: [0, 2.5, 0],
   },
-  { id: 'copa', nombre: 'Copa', atajo: '2', position: [3.6, 8.2, 7.6], target: [0.1, 6.7, 0] },
+  {
+    id: 'copa',
+    nombre: 'Copa',
+    atajo: '2',
+    position: [3.6, 8.2, 7.6],
+    target: [0.1, 6.7, 0],
+  },
   {
     id: 'tronco',
     nombre: 'Tronco hueco',
@@ -372,6 +404,8 @@ function mapSerFromJson(raw: SerJson): Ser {
   return {
     id: raw.id,
     tipoSer: raw.tipoSer,
+    frase: raw.frase ?? raw.nombre.toLowerCase(),
+    plural: Boolean(raw.plural),
     momentoTexto: raw.momentoTexto ?? 'Todo el día',
     climaTexto: raw.climaTexto ?? '',
     nombre: raw.nombre,
@@ -410,6 +444,7 @@ export const TIPOS_SER: Record<TipoSer, { n: string; i: number; c: string }> = {
   insectos: { n: 'Insectos', i: 3, c: '#c9f1d3' },
   arbol: { n: 'Árbol y suelo', i: 4, c: '#359754' },
   agua: { n: 'Agua, lluvia y viento', i: 5, c: '#4fb2ec' },
+  humanos: { n: 'Instrumentos y voz', i: 6, c: '#e88b3d' },
 };
 
 /** Glifo SVG de cada tipo de ser (mismo dibujo que las burbujas de la escena). */
@@ -419,6 +454,8 @@ export function glifoSer(t: TipoSer): string {
   if (k === 1) o += `<circle cx="9" cy="9" r="3.6" fill="none" stroke="${c}" stroke-width="1.5"/>`;
   if (k === 2) o += `<circle cx="9" cy="9" r="3" fill="${c}"/>`;
   if (k === 5) o += `<path d="M4 7.5h10M4 11h10" stroke="${c}" stroke-width="1.3"/>`;
+  if (k === 6)
+    o += `<circle cx="9" cy="9" r="4.2" fill="none" stroke="${c}" stroke-width="1.3"/><circle cx="9" cy="9" r="1.6" fill="${c}"/>`;
   return `<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">${o}</svg>`;
 }
 
@@ -438,22 +475,38 @@ export const KRAUSE_COUNTS: Record<CategoriaKrause, number> = {
 export const TEXTOS: TextoInvitacion[] = [
   {
     t: 'Adentro',
-    p: 'El tallo del yarumo es hueco. Dentro viven miles de hormigas que lo cuidan y se alimentan de él. Ellas escuchan con las patas, a través de la madera. Apoya el oído en el tronco y piensa en lo que ocurre ahí, a unos centímetros de ti.',
+    p: 'El tallo del yarumo es hueco. Dentro viven miles de hormigas que lo cuidan y se alimentan de él. Ellas escuchan con las patas, a través de la madera.',
+    pagina:
+      'Entra a «Dentro del tronco» y toca a las hormigas Azteca. Piensa en lo que ocurre ahí, a unos centímetros de la corteza.',
     vista: 'tronco',
     focoSer: 'hormigas',
     capa: 'lidar',
   },
   {
+    t: 'A plena luz',
+    p: 'Durante el día el yarumo recibe a las aves que buscan sus frutos y los insectos de su copa. El bichofue, el sirirí y la suelda cantan desde las ramas, y la cigarra andina llena el aire con su zumbido.',
+    pagina:
+      'Elige «El día» y luego «Día», acércate a la copa y toca al bichofue, al sirirí y a la suelda. Escucha cómo sus cantos se cruzan con el zumbido de la cigarra.',
+    vista: 'copa',
+    focoSer: 'bichofue',
+    modo: 'dia',
+    momento: 'dia',
+  },
+  {
     t: 'La noche',
-    p: 'Cuando el parque cierra, el yarumo sigue recibiendo visitas. Los murciélagos llegan a comer sus frutos y se orientan con cantos que quedan fuera del oído humano. A esa hora la rana canta entre las hojas. Imagina el árbol de noche, rodeado de esos sonidos.',
+    p: 'Cuando el parque cierra, el yarumo sigue recibiendo visitas. Los murciélagos llegan a comer sus frutos y se orientan con cantos que quedan fuera del oído humano. A esa hora la rana canta entre las hojas.',
+    pagina:
+      'Elige «El día» y luego «Noche», acércate a la copa y toca a los murciélagos y a la rana grillo. Escucha el árbol de noche, rodeado de esos sonidos.',
     vista: 'copa',
     focoSer: 'murcielagos',
     modo: 'dia',
     momento: 'noche',
   },
   {
-    t: 'El agua que fue',
-    p: 'Este lugar fue parte de un humedal. Hubo lagunas, garzas y ranas donde hoy hay calles y edificios. El sonido que recorre el árbol viene de otro humedal de Antioquia. Escucha y recuerda un agua que hayas conocido. Esa memoria también forma parte de lo que puede volver.',
+    t: 'Las aguas que alguna vez fluyeron',
+    p: 'Este lugar fue parte de un humedal. Hubo lagunas, garzas y ranas donde hoy hay calles y edificios. El sonido que recorre el árbol viene de otro humedal de Antioquia.',
+    pagina:
+      'Activa «Voces del humedal», acércate al agua subterránea y toca las ranas de charca. Escucha y recuerda un agua que hayas conocido. Esa memoria también forma parte de lo que puede volver.',
     vista: 'agua',
     focoSer: 'agua',
     pasado: true,
@@ -478,12 +531,18 @@ export const BLOQUES_IDENTIDAD: BloqueIdentidad[] = [
   {
     titulo: 'Biografía',
     items: [
-      { texto: 'En 2012 crecía bajo una palma, en una Sala Abierta con más luz.', tipo: 'Relato' },
+      {
+        texto: 'En 2012 crecía bajo una palma, en una Sala Abierta con más luz.',
+        tipo: 'Relato',
+      },
       {
         texto: 'Probablemente germinó solo y alcanzó el dosel en unos tres años.',
         tipo: 'Hipótesis',
       },
-      { texto: 'Una poda lo hizo reiterarse y hoy son dos árboles en uno.', tipo: 'Dato' },
+      {
+        texto: 'Una poda lo hizo reiterarse y hoy son dos árboles en uno.',
+        tipo: 'Dato',
+      },
     ],
   },
   {
@@ -531,8 +590,14 @@ export const BLOQUES_IDENTIDAD: BloqueIdentidad[] = [
         texto: 'Un yarumo vive unos 30 años. Este tiene unos 15 y está a la mitad de su vida.',
         tipo: 'Dato',
       },
-      { texto: 'Al caer abrirá un claro que dará paso a otras especies.', tipo: 'Dato' },
-      { texto: 'La memoria que recuerda el futuro orienta esta capa.', tipo: 'Relato' },
+      {
+        texto: 'Al caer abrirá un claro que dará paso a otras especies.',
+        tipo: 'Dato',
+      },
+      {
+        texto: 'La memoria que recuerda el futuro orienta esta capa.',
+        tipo: 'Relato',
+      },
     ],
   },
 ];
@@ -571,7 +636,7 @@ export function esSerVisible(s: Ser, f: EstadoFiltro): boolean {
 /** Nota breve cuando un ser pertenece a otra etapa de vida o a «Otro pasado posible» */
 export function notaTemporalSer(s: Ser, f: EstadoFiltro): string {
   if (s.pasado && !f.pasado) {
-    return 'Solo con «Otro pasado posible»';
+    return 'Con «Voces del humedal»';
   }
   const et = getEtapaEfectiva(f);
   if (et < (s.desde ?? 0)) {
@@ -766,3 +831,21 @@ export const ICON_PATHS: Record<string, string> = {
   garzas: makeMinimalIconPath(MINIMAL_LINE_PATHS.garzas, SER_MAP.garzas?.color ?? 'biofonia'),
   claro: makeMinimalIconPath(MINIMAL_LINE_PATHS.claro, SER_MAP.claro?.color ?? 'biofonia'),
 };
+
+/** «Qué escucha el martín pescador» / «Qué escuchan las ranas de charca». */
+export function rotuloQueEscucha(s: Ser): string {
+  return `Qué ${s.plural ? 'escuchan' : 'escucha'} ${s.frase}`;
+}
+
+/** «Quién escucha al martín pescador» / «Quién escucha a las ranas de charca». */
+export function rotuloQuienEscucha(s: Ser): string {
+  const f = s.frase.startsWith('el ') ? `al ${s.frase.slice(3)}` : `a ${s.frase}`;
+  return `Quién escucha ${f}`;
+}
+
+/** «Cuándo canta» para aves, ranas e insectos; «Cuándo suena» para los demás. */
+export function rotuloCuando(s: Ser): string {
+  return s.tipoSer === 'aves' || s.tipoSer === 'ranas' || s.tipoSer === 'insectos'
+    ? 'Cuándo canta'
+    : 'Cuándo suena';
+}

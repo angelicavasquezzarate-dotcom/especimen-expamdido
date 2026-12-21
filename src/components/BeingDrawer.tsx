@@ -1,28 +1,34 @@
 import { ChevronRight, Volume2, X } from 'lucide-react';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   CANALES,
   GRUPOS,
   KRAUSE,
   RELACIONES,
+  SERES,
   SER_MAP,
   ZONA_LABELS,
   colorDeSer,
   describirCuandoSuena,
   describirEstadoSer,
-  esRelacionVisible,
   etiquetaOrigenDato,
+  rotuloCuando,
+  rotuloQueEscucha,
+  rotuloQuienEscucha,
   type CanalId,
   type EstadoFiltro,
+  type Relacion,
   type Ser,
 } from '../data/yarumoData';
-import { AUDIOS } from '../data/audios';
+import { AUDIOS, bandaDe, espectroDe, formatoBanda, formatoHz, urlAudio } from '../data/audios';
 
 interface BeingDrawerProps {
   ser: Ser;
   filtros: EstadoFiltro;
   open: boolean;
   onToggleOpen: () => void;
+  /** Archivo que suena ahora para el ser (para mostrar su espectrograma). */
+  getPista: (serId: string) => string | null;
   onSelectSer: (id: string) => void;
   onFeelSound: (ser: Ser) => void;
   getAudioEnergy: () => number;
@@ -42,19 +48,37 @@ const DEFAULT_CHANNEL_BY_SER: Record<string, CanalId> = {
   murcielagos: 'aire',
 };
 
+/** Las cuatro grabaciones del agua y las dos del viento llevan las voces de los demás. */
+const esAgua = (id: string) => id === 'agua' || id.startsWith('agua_');
+const esViento = (id: string) => id === 'viento' || id.startsWith('viento_');
+
 export function BeingDrawer({
   ser,
   filtros,
   open,
   onToggleOpen,
+  getPista,
   onSelectSer,
   onFeelSound,
   getAudioEnergy,
   soundEnabled,
 }: BeingDrawerProps) {
-  const barRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const energyFnRef = useRef(getAudioEnergy);
-  energyFnRef.current = getAudioEnergy;
+  const pistaInicial = AUDIOS[ser.id]?.pistas[0]?.archivo ?? null;
+  const [pista, setPista] = useState<string | null>(pistaInicial);
+  const getPistaRef = useRef(getPista);
+  getPistaRef.current = getPista;
+  void getAudioEnergy;
+
+  // El espectrograma sigue a la pista que está sonando (algunos seres tienen varias).
+  useEffect(() => {
+    setPista(getPistaRef.current(ser.id) ?? pistaInicial);
+    const id = window.setInterval(() => {
+      const p = getPistaRef.current(ser.id);
+      if (p) setPista((prev) => (prev === p ? prev : p));
+    }, 400);
+    return () => window.clearInterval(id);
+  }, [ser.id, pistaInicial]);
+  const banda = pista ? bandaDe(pista) : null;
 
   const krauseInfo = KRAUSE[ser.krause];
   const grupoInfo = GRUPOS[ser.grupo];
@@ -62,41 +86,45 @@ export function BeingDrawer({
   const stateNote = describirEstadoSer(ser, filtros);
 
   const { incoming, outgoing } = useMemo(() => {
-    const visibleRels = RELACIONES.filter((r) => esRelacionVisible(r, filtros));
+    // La ficha muestra todas las relaciones del ser, sin depender de la hora, la etapa ni los filtros.
+    const visibleRels = RELACIONES.filter((r) => SER_MAP[r.de] && SER_MAP[r.a]);
+    // El viento y el agua no escuchan: recogen las voces y las llevan hasta el yarumo.
+    const lleva = (canal: CanalId, texto: string, incluye: (s: Ser) => boolean): Relacion[] =>
+      SERES.filter((s) => s.id !== ser.id && s.id !== 'yarumo' && incluye(s)).map((s) => ({
+        de: s.id,
+        a: ser.id,
+        canal,
+        texto,
+      }));
+    if (esViento(ser.id)) {
+      return {
+        incoming: lleva(
+          'aire',
+          'El viento recoge su voz y la lleva hasta el yarumo.',
+          (s) => !esAgua(s.id) && !esViento(s.id) && s.id !== 'chinche_agua',
+        ),
+        outgoing: visibleRels.filter((r) => r.de === ser.id),
+      };
+    }
+    if (esAgua(ser.id)) {
+      return {
+        incoming: lleva(
+          'agua',
+          'El agua recoge su voz y la lleva hasta las raíces del yarumo.',
+          (s) => s.zona === 'agua' && !esAgua(s.id),
+        ),
+        outgoing: visibleRels.filter((r) => r.de === ser.id),
+      };
+    }
     return {
       incoming: visibleRels.filter((r) => r.a === ser.id),
       outgoing: visibleRels.filter((r) => r.de === ser.id),
     };
-  }, [ser.id, filtros]);
+  }, [ser.id]);
 
   const primaryCanal: CanalId =
     DEFAULT_CHANNEL_BY_SER[ser.id] ?? outgoing[0]?.canal ?? incoming[0]?.canal ?? 'aire';
   const canalInfo = CANALES[primaryCanal];
-
-  useEffect(() => {
-    if (!open) return;
-    let raf = 0;
-    let phase = 0;
-    const tick = () => {
-      phase += 0.14;
-      const e = energyFnRef.current();
-      const base = soundEnabled ? Math.max(0.14, e) : e;
-      for (let idx = 0; idx < 7; idx++) {
-        const el = barRefs.current[idx];
-        if (!el) continue;
-        const wave = Math.sin(phase + idx * 0.85) * 0.5 + 0.5;
-        const v = Math.min(
-          1,
-          Math.max(0.12, base * (0.45 + wave * 0.72) + (soundEnabled ? 0.08 : 0)),
-        );
-        el.style.height = `${Math.round(v * 100)}%`;
-        el.style.opacity = `${(0.4 + v * 0.6).toFixed(2)}`;
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [open, soundEnabled]);
 
   if (!open) {
     return (
@@ -166,7 +194,7 @@ export function BeingDrawer({
             <dd className="text-[#e6f2ea] text-right">{ZONA_LABELS[ser.zona]}</dd>
           </div>
           <div className="space-y-0.5">
-            <dt className="text-[11px] text-[#8ea799]">Momento del día</dt>
+            <dt className="text-[11px] text-[#8ea799]">{rotuloCuando(ser)}</dt>
             <dd className="text-[#e6f2ea] leading-snug">{ser.momentoTexto}</dd>
           </div>
           {ser.climaTexto && (
@@ -176,7 +204,7 @@ export function BeingDrawer({
             </div>
           )}
           <div className="space-y-0.5">
-            <dt className="text-[11px] text-[#8ea799]">Etapa de la vida del árbol</dt>
+            <dt className="text-[11px] text-[#8ea799]">Desde cuándo acompaña al yarumo</dt>
             <dd className="text-[#e6f2ea] leading-snug">{describirCuandoSuena(ser)}</dd>
           </div>
           <div className="flex items-baseline justify-between gap-3">
@@ -193,8 +221,14 @@ export function BeingDrawer({
           </div>
         )}
 
-        {/* Interactive sound box (el yarumo no tiene sonido propio) */}
-        {ser.id !== 'yarumo' && (
+        {!AUDIOS[ser.id] && ser.id !== 'yarumo' && ser.sonido && (
+          <p className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-[13px] text-[#cfe3d7]">
+            {ser.sonido}
+          </p>
+        )}
+
+        {/* Caja de sonido: solo para los seres que tienen grabación */}
+        {AUDIOS[ser.id] && (
           <div className="rounded-xl bg-[#102019] border border-white/10 p-3 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <button
@@ -204,55 +238,34 @@ export function BeingDrawer({
                 style={{ backgroundColor: color }}
               >
                 <Volume2 className="h-3.5 w-3.5" />
-                <span>Sentir el sonido</span>
+                <span>Escuchar</span>
               </button>
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#8ea799]">
-                  Viaja por
-                </span>
-                <span
-                  className="font-mono text-[10px] uppercase tracking-[0.09em] px-2 py-0.5 rounded-md border"
-                  style={{
-                    color: canalInfo.c,
-                    borderColor: `${canalInfo.c}44`,
-                    backgroundColor: `${canalInfo.c}14`,
-                  }}
-                  title={canalInfo.t}
-                >
-                  {canalInfo.n}
-                </span>
-                {ser.id === 'murcielagos' && (
-                  <span
-                    className="font-mono text-[10px] uppercase tracking-[0.09em] px-2 py-0.5 rounded-md border border-[#b490df]/45 bg-[#b490df]/14 text-[#d8c4f4]"
-                    title="Frecuencia ultrasónica inaudible para humanos (25–80 kHz)"
-                  >
-                    Ultrasonido
-                  </span>
-                )}
-              </div>
             </div>
 
-            {/* Live animated equalizer bars (ref-driven, zero React re-renders) */}
-            <div className="flex items-end gap-1 h-7 px-1" aria-hidden="true">
-              {[0.22, 0.38, 0.28, 0.45, 0.3, 0.24, 0.36].map((initV, idx) => (
-                <div
-                  key={idx}
-                  ref={(el) => {
-                    barRefs.current[idx] = el;
-                  }}
-                  className="flex-1 rounded-full"
-                  style={{
-                    height: `${Math.round(initV * 100)}%`,
-                    backgroundColor: color,
-                    opacity: 0.4 + initV * 0.6,
-                  }}
+            {pista && (
+              <figure className="space-y-1.5">
+                <img
+                  src={urlAudio(espectroDe(pista))}
+                  alt={`Espectrograma del sonido de ${ser.frase}`}
+                  className="w-full rounded-lg border border-white/10"
+                  loading="lazy"
                 />
-              ))}
-            </div>
-
-            {AUDIOS[ser.id] && (
-              <p className="text-[12px] leading-snug text-[#cfe3d7]">{AUDIOS[ser.id].credito}</p>
+                {banda && (
+                  <figcaption className="flex flex-wrap items-baseline justify-between gap-x-3 text-[12px] text-[#cfe3d7]">
+                    <span>
+                      <span className="text-[#8ea799]">Banda de frecuencia </span>
+                      {formatoBanda(banda)}
+                    </span>
+                    <span>
+                      <span className="text-[#8ea799]">Más fuerte en </span>
+                      {formatoHz(banda.picoHz)}
+                    </span>
+                  </figcaption>
+                )}
+              </figure>
             )}
+
+            <p className="text-[12px] leading-snug text-[#cfe3d7]">{AUDIOS[ser.id].credito}</p>
             {ser.sonido && <p className="text-[11px] leading-snug text-[#9eb5a7]">{ser.sonido}</p>}
           </div>
         )}
@@ -261,7 +274,11 @@ export function BeingDrawer({
         <section className="space-y-1.5">
           <div className="px-3 flex items-baseline justify-between">
             <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#dcebe2]">
-              Lo que escucha
+              {esViento(ser.id)
+                ? 'Qué voces lleva el viento'
+                : esAgua(ser.id)
+                  ? 'Qué voces lleva el agua'
+                  : rotuloQueEscucha(ser)}
             </h3>
             <span className="text-[11px] text-[#8ea799]">{incoming.length}</span>
           </div>
@@ -310,7 +327,7 @@ export function BeingDrawer({
         <section className="space-y-1.5 pb-1">
           <div className="px-3 flex items-baseline justify-between">
             <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#dcebe2]">
-              Quién lo escucha
+              {rotuloQuienEscucha(ser)}
             </h3>
             <span className="text-[11px] text-[#8ea799]">{outgoing.length}</span>
           </div>
